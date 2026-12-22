@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Removes the optional log and AppArmor files if the administrator installed them.
+if [ "$1" = remove ] && [ -x /usr/share/linux-capture-studio/system-integration.sh ]; then
+    /usr/share/linux-capture-studio/system-integration.sh remove --log --apparmor || true
+fi
+#DEBHELPER#

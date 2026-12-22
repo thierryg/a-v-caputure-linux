@@ -1,0 +1,38 @@
+# Sandboxed build. Screens are captured through the desktop portal, or directly on X11.
+app-id: org.linuxcapture.Studio
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: linux-capture-studio
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-pictures:create
+  - --filesystem=xdg-videos:create
+  # xdg-* is ignored when the user directories are not configured; these are the defaults then.
+  - --filesystem=~/Pictures:create
+  - --filesystem=~/Videos:create
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+modules:
+  - name: xcb-util-keysyms
+    config-opts: [--disable-static]
+    sources:
+      - type: archive
+        url: https://xcb.freedesktop.org/dist/xcb-util-keysyms-0.4.1.tar.xz
+        sha256: 7c260a5294412aed429df1da2f8afd3bd07b7cba3fec772fba15a613a6d5c638
+  - name: linux-capture-studio
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DLCS_MANAGE_DEPS=OFF
+      - -DLCS_BUILD_TESTS=OFF
+    # Shortcuts, AppArmor, and /var/log are managed outside of the sandbox.
+    cleanup: [/bin/linux-capture-studio-uninstall]
+    sources:
+      - type: archive
+        path: linux-capture-studio-1.0.0.tar.gz

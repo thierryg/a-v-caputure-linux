@@ -1,0 +1,47 @@
+.TH LINUX\-CAPTURE\-STUDIO 1 "" "@LCS_APP_NAME@ @PROJECT_VERSION@" "User Commands"
+.SH NAME
+@LCS_EXECUTABLE@ \- take screenshots and record videos of the desktop
+.SH SYNOPSIS
+.B @LCS_EXECUTABLE@
+[\fIoptions\fR]
+.br
+.B @LCS_EXECUTABLE@ \-\-capture
+.I target
+[\fB\-\-output\fR \fIfile\fR] [\fB\-\-format\fR \fIformat\fR]
+.br
+.B @LCS_EXECUTABLE@ \-\-record
+.I target
+[\fB\-\-duration\fR \fIseconds\fR] [\fB\-\-output\fR \fIfile\fR]
+.SH DESCRIPTION
+Without options, the graphical interface opens. A
+.I target
+is
+.BR desktop ,
+.BR monitor ,
+.BR region ,
+.BR window ,
+or
+.BR active\-window .
+.PP
+Run
+.B @LCS_EXECUTABLE@ \-\-help
+for the complete list of options.
+.SH EXIT STATUS
+0 on success, 1 on failure, 64 on a usage error.
+.SH FILES
+.TP
+.I ~/.config/@LCS_EXECUTABLE@/config.json
+Settings.
+.TP
+.I ~/.local/state/@LCS_EXECUTABLE@/
+History, and the optional personal log.
+.SH EXAMPLES
+.TP
+.B @LCS_EXECUTABLE@ \-\-capture monitor \-\-output shot.png
+Save the primary monitor.
+.TP
+.B @LCS_EXECUTABLE@ \-\-record window \-\-audio\-backend pipewire
+Pick a window and record it.
+.SH SEE ALSO
+.BR ffmpeg (1),
+.BR pipewire (1)

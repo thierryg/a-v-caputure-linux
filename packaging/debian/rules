@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DLCS_MANAGE_DEPS=OFF
+
+override_dh_auto_install:
+	dh_auto_install
+	# The package manager removes the program, not the script of the source installer.
+	rm -f debian/linux-capture-studio/usr/bin/linux-capture-studio-uninstall
+	rm -rf debian/linux-capture-studio/usr/share/licenses
+
+# Display servers are not available on build machines.
+override_dh_auto_test:
+	cd obj-* && ctest -L '^unit$$' --output-on-failure -j4

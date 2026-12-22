@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+# Uses the newest installed GCC when the default compiler is too old for C++20, as on
+# openSUSE Leap 15. An explicit choice (CXX or CMAKE_CXX_COMPILER) always wins.
+# Included before project(), which fixes the compiler.
+if(DEFINED ENV{CXX} OR CMAKE_CXX_COMPILER)
+  return()
+endif()
+set(_lcs_version 0)
+find_program(LCS_DEFAULT_CXX NAMES c++ g++)
+mark_as_advanced(LCS_DEFAULT_CXX)
+if(LCS_DEFAULT_CXX)
+  execute_process(COMMAND "${LCS_DEFAULT_CXX}" --version OUTPUT_VARIABLE _lcs_text ERROR_QUIET)
+  execute_process(COMMAND "${LCS_DEFAULT_CXX}" -dumpversion OUTPUT_VARIABLE _lcs_version
+    OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+  if(_lcs_text MATCHES "clang")
+    return()
+  endif()
+endif()
+if(_lcs_version VERSION_LESS 10)
+  foreach(_lcs_number RANGE 20 10 -1)
+    unset(_lcs_gxx)
+    unset(_lcs_gcc)
+    find_program(_lcs_gxx "g++-${_lcs_number}" NO_CACHE)
+    find_program(_lcs_gcc "gcc-${_lcs_number}" NO_CACHE)
+    if(_lcs_gxx AND _lcs_gcc)
+      message(STATUS "The default compiler is too old for C++20; using ${_lcs_gxx}")
+      set(CMAKE_CXX_COMPILER "${_lcs_gxx}" CACHE FILEPATH "C++ compiler")
+      set(CMAKE_C_COMPILER "${_lcs_gcc}" CACHE FILEPATH "C compiler")
+      break()
+    endif()
+  endforeach()
+endif()

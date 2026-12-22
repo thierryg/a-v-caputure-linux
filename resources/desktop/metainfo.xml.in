@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@LCS_APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>@LCS_APP_NAME@</name>
+  <summary>Take screenshots and record videos with audio</summary>
+  <description>
+    <p>@LCS_APP_NAME@ captures the desktop, a monitor, a region, or a window as an image or as a video.</p>
+    <ul>
+      <li>PNG, JPEG, WebP, BMP, TIFF, and AVIF images</li>
+      <li>MP4, MKV, WebM, and MOV videos with system and microphone audio</li>
+      <li>X11, native Wayland protocols, and the XDG desktop portal with PipeWire</li>
+      <li>Hardware encoding with automatic software fallback</li>
+    </ul>
+  </description>
+  <url type="homepage">@PROJECT_HOMEPAGE_URL@</url>
+  <url type="bugtracker">@PROJECT_HOMEPAGE_URL@/issues</url>
+  <url type="vcs-browser">@PROJECT_HOMEPAGE_URL@</url>
+  <launchable type="desktop-id">@LCS_APP_ID@.desktop</launchable>
+  <provides><binary>@LCS_EXECUTABLE@</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="@PROJECT_VERSION@" date="2026-12-22"/></releases>
+</component>

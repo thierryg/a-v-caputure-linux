@@ -1,0 +1,3 @@
+# AddressSanitizer suppressions for third-party libraries; our own code must never be listed here.
+# With strict_string_checks, a correct strndup() of a string without a final null byte is an error.
+interceptor_via_lib:libxkbcommon-x11.so

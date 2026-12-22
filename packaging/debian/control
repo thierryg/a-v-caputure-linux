@@ -1,0 +1,26 @@
+Source: linux-capture-studio
+Section: video
+Priority: optional
+Maintainer: Linux Capture Studio Developers <maintainers@example.invalid>
+Build-Depends: debhelper-compat (= 13), cmake (>= 3.22), ninja-build, pkg-config, g++ (>= 4:10),
+ qt6-base-dev, qt6-tools-dev, qt6-tools-dev-tools, qt6-l10n-tools, libgl-dev,
+ libxcb1-dev, libxcb-shm0-dev, libxcb-randr0-dev, libxcb-composite0-dev, libxcb-xfixes0-dev,
+ libxcb-keysyms1-dev, x11proto-dev, libavcodec-dev, libavformat-dev, libavutil-dev,
+ libswscale-dev, libswresample-dev, libpulse-dev, libasound2-dev, libjack-jackd2-dev,
+ libpng-dev, libjpeg-dev, libtiff-dev, zlib1g-dev, libpipewire-0.3-dev, libwayland-dev,
+ libwebp-dev, libavif-dev, libgtest-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/thierryg/a-v-caputure-linux
+Vcs-Browser: https://github.com/thierryg/a-v-caputure-linux
+Vcs-Git: https://github.com/thierryg/a-v-caputure-linux.git
+
+Package: linux-capture-studio
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3
+Recommends: qt6-wayland, pipewire, xdg-desktop-portal, python3-dbus, python3-gi
+Suggests: apparmor, rsyslog, logrotate
+Description: screen capture and video recording for the Linux desktop
+ Takes screenshots (PNG, JPEG, WebP, BMP, TIFF, AVIF) and records videos with
+ sound (MP4, MKV, WebM, MOV) on X11 and Wayland. Records a monitor, a region,
+ or a window, and mixes microphones, the system sound, and applications.

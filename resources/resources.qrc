@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="app-256.png">icons/app-256.png</file>
+  </qresource>
+  <qresource prefix="/">
+    <file alias="LICENSE">../LICENSE</file>
+  </qresource>
+</RCC>

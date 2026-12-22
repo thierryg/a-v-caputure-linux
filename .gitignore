@@ -1,0 +1,11 @@
+/build*/
+/dist/
+/.deps/
+/.cache/
+__pycache__/
+*.pyc
+*.part
+CMakeUserPresets.json
+compile_commands.json
+# Left by sshfs when a file is replaced while a program still reads it
+.fuse_hidden*

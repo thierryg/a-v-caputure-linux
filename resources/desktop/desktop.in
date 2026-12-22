@@ -1,0 +1,97 @@
+[Desktop Entry]
+Type=Application
+Version=1.4
+Name=@LCS_APP_NAME@
+GenericName=Screen Capture
+GenericName[fr]=Capture d’écran
+GenericName[es]=Captura de pantalla
+GenericName[de]=Bildschirmaufnahme
+GenericName[nl]=Schermopname
+GenericName[pt]=Captura de ecrã
+GenericName[it]=Cattura dello schermo
+Comment=Take screenshots and record videos with audio
+Comment[fr]=Capturer l’écran et enregistrer des vidéos avec le son
+Comment[es]=Hacer capturas de pantalla y grabar vídeos con audio
+Comment[de]=Bildschirmfotos erstellen und Videos mit Ton aufnehmen
+Comment[nl]=Schermafbeeldingen maken en video’s met geluid opnemen
+Comment[pt]=Fazer capturas de ecrã e gravar vídeos com áudio
+Comment[it]=Catturare lo schermo e registrare video con audio
+Exec=@LCS_EXEC@
+TryExec=@LCS_EXEC@
+Icon=@LCS_APP_ID@
+Terminal=false
+StartupNotify=true
+StartupWMClass=@LCS_EXECUTABLE@
+Categories=Utility;AudioVideo;Recorder;
+Keywords=screenshot;screen;capture;record;video;screencast;audio;
+Actions=CaptureMenu;CaptureDefault;CaptureDesktop;CaptureRegion;CaptureWindow;CaptureActiveWindow;RecordToggle;
+
+[Desktop Action CaptureMenu]
+Name=Choose what to capture
+Name[fr]=Choisir quoi capturer
+Name[es]=Elegir qué capturar
+Name[de]=Aufnahmeziel wählen
+Name[nl]=Kies wat u wilt vastleggen
+Name[pt]=Escolher o que capturar
+Name[it]=Scegli cosa catturare
+Exec=@LCS_EXEC@ --action capture-menu
+
+[Desktop Action CaptureDesktop]
+Name=Capture the desktop
+Name[fr]=Capturer le bureau
+Name[es]=Capturar el escritorio
+Name[de]=Desktop aufnehmen
+Name[nl]=Het bureaublad vastleggen
+Name[pt]=Capturar o ambiente de trabalho
+Name[it]=Cattura il desktop
+Exec=@LCS_EXEC@ --action capture-desktop
+
+[Desktop Action CaptureRegion]
+Name=Capture a region
+Name[fr]=Capturer une zone
+Name[es]=Capturar una región
+Name[de]=Bereich aufnehmen
+Name[nl]=Een gebied vastleggen
+Name[pt]=Capturar uma região
+Name[it]=Cattura un’area
+Exec=@LCS_EXEC@ --action capture-region
+
+[Desktop Action RecordToggle]
+Name=Start or stop recording
+Name[fr]=Démarrer ou arrêter l’enregistrement
+Name[es]=Iniciar o detener la grabación
+Name[de]=Aufnahme starten oder beenden
+Name[nl]=Opname starten of stoppen
+Name[pt]=Iniciar ou parar a gravação
+Name[it]=Avvia o ferma la registrazione
+Exec=@LCS_EXEC@ --action record-toggle
+
+[Desktop Action CaptureDefault]
+Name=Capture the default target
+Name[fr]=Capturer la cible par défaut
+Name[es]=Capturar el destino predeterminado
+Name[de]=Standardziel aufnehmen
+Name[nl]=Het standaarddoel vastleggen
+Name[pt]=Capturar o alvo predefinido
+Name[it]=Cattura la destinazione predefinita
+Exec=@LCS_EXEC@ --action capture-default
+
+[Desktop Action CaptureWindow]
+Name=Capture a window
+Name[fr]=Capturer une fenêtre
+Name[es]=Capturar una ventana
+Name[de]=Fenster aufnehmen
+Name[nl]=Een venster vastleggen
+Name[pt]=Capturar uma janela
+Name[it]=Cattura una finestra
+Exec=@LCS_EXEC@ --action capture-window
+
+[Desktop Action CaptureActiveWindow]
+Name=Capture the active window
+Name[fr]=Capturer la fenêtre active
+Name[es]=Capturar la ventana activa
+Name[de]=Aktives Fenster aufnehmen
+Name[nl]=Het actieve venster vastleggen
+Name[pt]=Capturar a janela ativa
+Name[it]=Cattura la finestra attiva
+Exec=@LCS_EXEC@ --action capture-active-window

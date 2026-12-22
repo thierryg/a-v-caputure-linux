@@ -1,0 +1,11 @@
+# ThreadSanitizer suppressions for uninstrumented third-party libraries.
+called_from_lib:libQt6Core.so.6
+# libpulse creates internal mutexes on first use and publishes them with an atomic that is
+# not visible to the sanitizer. (called_from_lib would hide its locks and report false races.)
+race:pa_mutex_lock
+
+# libjack schedules its clients with futexes and memory barriers that the sanitizer cannot see:
+# the port buffer that the player of the tests wrote before it was signaled, and the lock-free
+# ring buffer of the library.
+race:tests/integration/AudioTests.cpp
+race:jack_ringbuffer_read

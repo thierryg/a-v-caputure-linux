@@ -1,0 +1,8 @@
+# LeakSanitizer suppressions. Each entry names a one-time allocation inside a
+# third-party library; our own code must never be listed here.
+leak:libfontconfig
+leak:libdbus-1
+leak:libx265
+leak:libcuda
+# Compatibility function of glibc for programs from before 2003; here only the NVIDIA driver.
+leak:__pthread_cond_broadcast_2_0

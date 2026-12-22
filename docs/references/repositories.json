@@ -1,0 +1,1278 @@
+{
+  "generator": "scripts/collect-repo-metadata.py",
+  "generated_at": "2026-12-22T12:11:34Z",
+  "repositories": [
+    {
+      "category": "Screenshot",
+      "name": "Flameshot",
+      "host": "github.com",
+      "path": "flameshot-org/flameshot",
+      "url": "https://github.com/flameshot-org/flameshot",
+      "collected_at": "2026-12-22T12:10:24Z",
+      "latest_release": {
+        "tag": "v15.0.0",
+        "date": "2026-12-16",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://flameshot.org",
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 776,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 31989,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-19"
+    },
+    {
+      "category": "Screenshot",
+      "name": "KDE Spectacle",
+      "host": "invent.kde.org",
+      "path": "plasma/spectacle",
+      "url": "https://invent.kde.org/plasma/spectacle",
+      "collected_at": "2026-12-22T12:10:27Z",
+      "latest_release": {
+        "tag": "v6.8.4",
+        "date": "2026-12-01",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "Other",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 37,
+      "languages": [
+        "C++ 70.0%",
+        "QML 22.5%",
+        "CMake 6.9%",
+        "C 0.4%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Screenshot",
+      "name": "gnome-screenshot",
+      "host": "gitlab.gnome.org",
+      "path": "Archive/gnome-screenshot",
+      "url": "https://gitlab.gnome.org/Archive/gnome-screenshot",
+      "collected_at": "2026-12-22T12:10:27Z",
+      "latest_release": {
+        "tag": "41.0",
+        "date": "2021-11-14",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "GNU General Public License v2.0 or later",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 25,
+      "languages": [
+        "C 93.7%",
+        "Meson 4.1%",
+        "Roff Manpage 1.9%",
+        "Shell 0.3%"
+      ],
+      "last_commit": "2025-12-24"
+    },
+    {
+      "category": "Screenshot",
+      "name": "GNOME Shell",
+      "host": "gitlab.gnome.org",
+      "path": "GNOME/gnome-shell",
+      "url": "https://gitlab.gnome.org/GNOME/gnome-shell",
+      "collected_at": "2026-12-22T12:10:28Z",
+      "latest_release": {
+        "tag": "50.7",
+        "date": "2026-12-04",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": null,
+      "license": "GNU General Public License v2.0 or later",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 391,
+      "languages": [
+        "JavaScript 50.5%",
+        "C 45.6%",
+        "SCSS 2.1%",
+        "Meson 0.7%"
+      ],
+      "last_commit": "2026-12-21"
+    },
+    {
+      "category": "Screenshot",
+      "name": "ScreenGrab",
+      "host": "github.com",
+      "path": "lxqt/screengrab",
+      "url": "https://github.com/lxqt/screengrab",
+      "collected_at": "2026-12-22T12:10:30Z",
+      "latest_release": {
+        "tag": "3.3.0",
+        "date": "2026-11-04",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://lxqt.github.io",
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-2.0",
+      "open_issues": 16,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 96,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Screenshot",
+      "name": "xfce4-screenshooter",
+      "host": "gitlab.xfce.org",
+      "path": "apps/xfce4-screenshooter",
+      "url": "https://gitlab.xfce.org/apps/xfce4-screenshooter",
+      "collected_at": "2026-12-22T12:10:32Z",
+      "latest_release": {
+        "tag": "xfce4-screenshooter-1.11.4",
+        "date": "2026-12-03",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "GNU General Public License v2.0 or later",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 17,
+      "languages": [
+        "C 93.7%",
+        "Meson 5.0%",
+        "Shell 1.3%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Screenshot",
+      "name": "Shutter",
+      "host": "github.com",
+      "path": "shutter-project/shutter",
+      "url": "https://github.com/shutter-project/shutter",
+      "collected_at": "2026-12-22T12:10:34Z",
+      "latest_release": {
+        "tag": "v0.99.7",
+        "date": "2026-05-11",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://shutter-project.org/",
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 318,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 647,
+      "languages": [
+        "Perl"
+      ],
+      "last_commit": "2026-08-25"
+    },
+    {
+      "category": "Screenshot",
+      "name": "Ksnip",
+      "host": "github.com",
+      "path": "ksnip/ksnip",
+      "url": "https://github.com/ksnip/ksnip",
+      "collected_at": "2026-12-22T12:10:36Z",
+      "latest_release": {
+        "tag": "v1.10.1",
+        "date": "2023-03-15",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 345,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 3417,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Screenshot",
+      "name": "HotShots",
+      "host": "github.com",
+      "path": "obiwankennedy/HotShots",
+      "url": "https://github.com/obiwankennedy/HotShots",
+      "collected_at": "2026-12-22T12:10:38Z",
+      "latest_release": {
+        "tag": null,
+        "date": null,
+        "kind": "none"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-2.0",
+      "open_issues": 10,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 41,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2021-03-11"
+    },
+    {
+      "category": "Screenshot",
+      "name": "gscreenshot",
+      "host": "github.com",
+      "path": "thenaterhood/gscreenshot",
+      "url": "https://github.com/thenaterhood/gscreenshot",
+      "collected_at": "2026-12-22T12:10:40Z",
+      "latest_release": {
+        "tag": "v3.11.1",
+        "date": "2026-04-21",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "dev",
+      "archived": false,
+      "license": "GPL-2.0",
+      "open_issues": 3,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 83,
+      "languages": [
+        "Python"
+      ],
+      "last_commit": "2026-12-17"
+    },
+    {
+      "category": "Screenshot",
+      "name": "scrot",
+      "host": "github.com",
+      "path": "resurrecting-open-source-projects/scrot",
+      "url": "https://github.com/resurrecting-open-source-projects/scrot",
+      "collected_at": "2026-12-22T12:10:42Z",
+      "latest_release": {
+        "tag": "2.0.0",
+        "date": "2026-03-17",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "NOASSERTION",
+      "open_issues": 17,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 607,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-10-16"
+    },
+    {
+      "category": "Screenshot",
+      "name": "maim",
+      "host": "github.com",
+      "path": "naelstrof/maim",
+      "url": "https://github.com/naelstrof/maim",
+      "collected_at": "2026-12-22T12:10:43Z",
+      "latest_release": {
+        "tag": "v5.8.2",
+        "date": "2026-06-19",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "NOASSERTION",
+      "open_issues": 57,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 2281,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-05-28"
+    },
+    {
+      "category": "Screenshot",
+      "name": "xwd",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/app/xwd",
+      "url": "https://gitlab.freedesktop.org/xorg/app/xwd",
+      "collected_at": "2026-12-22T12:10:45Z",
+      "latest_release": {
+        "tag": "xwd-1.0.10",
+        "date": "2026-07-11",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT Open Group variant",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 0,
+      "languages": [
+        "C 94.1%",
+        "Meson 2.4%",
+        "M4Sugar 1.9%",
+        "Makefile 1.4%"
+      ],
+      "last_commit": "2026-07-11"
+    },
+    {
+      "category": "Screenshot",
+      "name": "Satty",
+      "host": "github.com",
+      "path": "Satty-org/Satty",
+      "url": "https://github.com/Satty-org/Satty",
+      "collected_at": "2026-12-22T12:10:46Z",
+      "latest_release": {
+        "tag": "v0.23.1",
+        "date": "2026-12-21",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://satty-org.github.io/Satty/",
+      "default_branch": "main",
+      "archived": false,
+      "license": "MPL-2.0",
+      "open_issues": 80,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 2571,
+      "languages": [
+        "Rust"
+      ],
+      "last_commit": "2026-12-21"
+    },
+    {
+      "category": "Recorder",
+      "name": "OBS Studio",
+      "host": "github.com",
+      "path": "obsproject/obs-studio",
+      "url": "https://github.com/obsproject/obs-studio",
+      "collected_at": "2026-12-22T12:10:48Z",
+      "latest_release": {
+        "tag": "33.0.3",
+        "date": "2026-11-22",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://obsproject.com",
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-2.0",
+      "open_issues": 1224,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 81451,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-12-18"
+    },
+    {
+      "category": "Recorder",
+      "name": "Kooha",
+      "host": "github.com",
+      "path": "SeaDve/Kooha",
+      "url": "https://github.com/SeaDve/Kooha",
+      "collected_at": "2026-12-22T12:10:50Z",
+      "latest_release": {
+        "tag": "v2.3.2",
+        "date": "2026-06-05",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 100,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 3589,
+      "languages": [
+        "Rust"
+      ],
+      "last_commit": "2026-12-17"
+    },
+    {
+      "category": "Recorder",
+      "name": "vokoscreenNG",
+      "host": "github.com",
+      "path": "vkohaupt/vokoscreenNG",
+      "url": "https://github.com/vkohaupt/vokoscreenNG",
+      "collected_at": "2026-12-22T12:10:52Z",
+      "latest_release": {
+        "tag": "4.11.0",
+        "date": "2026-10-02",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://linuxecke.volkoh.de/vokoscreen/vokoscreen.html",
+      "default_branch": "3.0",
+      "archived": false,
+      "license": "GPL-2.0",
+      "open_issues": 171,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 1535,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-21"
+    },
+    {
+      "category": "Recorder",
+      "name": "vokoscreen",
+      "host": "github.com",
+      "path": "vkohaupt/vokoscreen",
+      "url": "https://github.com/vkohaupt/vokoscreen",
+      "collected_at": "2026-12-22T12:10:54Z",
+      "latest_release": {
+        "tag": null,
+        "date": null,
+        "kind": "none"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": null,
+      "open_issues": 0,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 4,
+      "languages": [],
+      "last_commit": "2021-01-17"
+    },
+    {
+      "category": "Recorder",
+      "name": "SimpleScreenRecorder",
+      "host": "github.com",
+      "path": "MaartenBaert/ssr",
+      "url": "https://github.com/MaartenBaert/ssr",
+      "collected_at": "2026-12-22T12:10:56Z",
+      "latest_release": {
+        "tag": "0.4.4",
+        "date": "2021-05-24",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "http://www.maartenbaert.be/simplescreenrecorder/",
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 531,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 2915,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-08-14"
+    },
+    {
+      "category": "Recorder",
+      "name": "wf-recorder",
+      "host": "github.com",
+      "path": "ammen99/wf-recorder",
+      "url": "https://github.com/ammen99/wf-recorder",
+      "collected_at": "2026-12-22T12:10:57Z",
+      "latest_release": {
+        "tag": "v0.6.0",
+        "date": "2025-10-17",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "MIT",
+      "open_issues": 60,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 1340,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-19"
+    },
+    {
+      "category": "Recorder",
+      "name": "wl-screenrec",
+      "host": "github.com",
+      "path": "rosalyntg/wl-screenrec",
+      "url": "https://github.com/rosalyntg/wl-screenrec",
+      "collected_at": "2026-12-22T12:10:59Z",
+      "latest_release": {
+        "tag": "v0.3.3",
+        "date": "2026-12-12",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": "Apache-2.0",
+      "open_issues": 29,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 673,
+      "languages": [
+        "Rust"
+      ],
+      "last_commit": "2026-12-12"
+    },
+    {
+      "category": "Recorder",
+      "name": "Wayfarer",
+      "host": "github.com",
+      "path": "stronnag/wayfarer",
+      "url": "https://github.com/stronnag/wayfarer",
+      "collected_at": "2026-12-22T12:11:01Z",
+      "latest_release": {
+        "tag": "1.4.0",
+        "date": "2025-10-10",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://codeberg.org/stronnag/wayfarer",
+      "default_branch": "master",
+      "archived": true,
+      "license": "GPL-3.0",
+      "open_issues": 1,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 134,
+      "languages": [
+        "Vala"
+      ],
+      "last_commit": "2025-10-25"
+    },
+    {
+      "category": "Recorder",
+      "name": "Green Recorder",
+      "host": "github.com",
+      "path": "mhsabbagh/green-recorder",
+      "url": "https://github.com/mhsabbagh/green-recorder",
+      "collected_at": "2026-12-22T12:11:03Z",
+      "latest_release": {
+        "tag": "3.2.2",
+        "date": "2019-03-17",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": true,
+      "license": "GPL-3.0",
+      "open_issues": 24,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 624,
+      "languages": [
+        "Python"
+      ],
+      "last_commit": "2019-08-03"
+    },
+    {
+      "category": "Recorder",
+      "name": "Peek",
+      "host": "github.com",
+      "path": "phw/peek",
+      "url": "https://github.com/phw/peek",
+      "collected_at": "2026-12-22T12:11:04Z",
+      "latest_release": {
+        "tag": "1.5.1",
+        "date": "2020-02-19",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": true,
+      "license": "GPL-3.0",
+      "open_issues": 5,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 10537,
+      "languages": [
+        "Vala"
+      ],
+      "last_commit": "2025-09-24"
+    },
+    {
+      "category": "Recorder",
+      "name": "recordMyDesktop",
+      "host": "github.com",
+      "path": "Enselic/recordmydesktop",
+      "url": "https://github.com/Enselic/recordmydesktop",
+      "collected_at": "2026-12-22T12:11:07Z",
+      "latest_release": {
+        "tag": "v0.4.0",
+        "date": "2021-04-05",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": null,
+      "open_issues": 16,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 81,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2023-05-09"
+    },
+    {
+      "category": "Recorder",
+      "name": "Kazam",
+      "host": "github.com",
+      "path": "niknah/kazam",
+      "url": "https://github.com/niknah/kazam",
+      "collected_at": "2026-12-22T12:11:08Z",
+      "latest_release": {
+        "tag": "v1.4.4",
+        "date": "2021-03-19",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "GPL-3.0",
+      "open_issues": 0,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 9,
+      "languages": [
+        "Python"
+      ],
+      "last_commit": "2025-01-02"
+    },
+    {
+      "category": "Low level",
+      "name": "grim",
+      "host": "gitlab.freedesktop.org",
+      "path": "emersion/grim",
+      "url": "https://gitlab.freedesktop.org/emersion/grim",
+      "collected_at": "2026-12-22T12:11:10Z",
+      "latest_release": {
+        "tag": "v1.5.0",
+        "date": "2025-07-06",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 3,
+      "languages": [
+        "C 92.1%",
+        "Meson 5.7%",
+        "fish 1.2%",
+        "Shell 1.1%"
+      ],
+      "last_commit": "2026-09-10"
+    },
+    {
+      "category": "Low level",
+      "name": "slurp",
+      "host": "github.com",
+      "path": "emersion/slurp",
+      "url": "https://github.com/emersion/slurp",
+      "collected_at": "2026-12-22T12:11:11Z",
+      "latest_release": {
+        "tag": "v1.5.0",
+        "date": "2023-12-14",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://wayland.emersion.fr/slurp",
+      "default_branch": "master",
+      "archived": false,
+      "license": "MIT",
+      "open_issues": 58,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 1317,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-05-10"
+    },
+    {
+      "category": "Low level",
+      "name": "wlroots",
+      "host": "gitlab.freedesktop.org",
+      "path": "wlroots/wlroots",
+      "url": "https://gitlab.freedesktop.org/wlroots/wlroots",
+      "collected_at": "2026-12-22T12:11:13Z",
+      "latest_release": {
+        "tag": "0.20.3",
+        "date": "2026-12-15",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 238,
+      "languages": [
+        "C 98.7%",
+        "Meson 0.9%",
+        "GLSL 0.2%",
+        "Shell 0.1%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Low level",
+      "name": "Xlib (libX11)",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libx11",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+      "collected_at": "2026-12-22T12:11:13Z",
+      "latest_release": {
+        "tag": "libX11-1.8.14",
+        "date": "2026-10-16",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "BSD 1-Clause License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 27,
+      "languages": [
+        "C 98.7%",
+        "Makefile 0.6%",
+        "M4Sugar 0.3%",
+        "Perl 0.3%"
+      ],
+      "last_commit": "2026-11-19"
+    },
+    {
+      "category": "Low level",
+      "name": "XCB (libxcb)",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libxcb",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxcb",
+      "collected_at": "2026-12-22T12:11:14Z",
+      "latest_release": {
+        "tag": "libxcb-1.17.0",
+        "date": "2024-04-15",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "X11 License Distribution Modification Variant",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 15,
+      "languages": [
+        "C 48.0%",
+        "Python 42.6%",
+        "M4Sugar 4.0%",
+        "Makefile 3.5%"
+      ],
+      "last_commit": "2026-11-11"
+    },
+    {
+      "category": "Low level",
+      "name": "XShm client (libXext)",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libxext",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxext",
+      "collected_at": "2026-12-22T12:11:14Z",
+      "latest_release": {
+        "tag": "libXext-1.3.7",
+        "date": "2026-01-25",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT Open Group variant",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 5,
+      "languages": [
+        "C 96.1%",
+        "M4 2.2%",
+        "Makefile 1.0%",
+        "M4Sugar 0.6%"
+      ],
+      "last_commit": "2026-11-26"
+    },
+    {
+      "category": "Low level",
+      "name": "XComposite",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libxcomposite",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxcomposite",
+      "collected_at": "2026-12-22T12:11:15Z",
+      "latest_release": {
+        "tag": "libXcomposite-0.4.7",
+        "date": "2026-01-25",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 0,
+      "languages": [
+        "C 62.2%",
+        "Meson 17.1%",
+        "Makefile 9.8%",
+        "M4Sugar 9.7%"
+      ],
+      "last_commit": "2026-11-23"
+    },
+    {
+      "category": "Low level",
+      "name": "XDamage",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libxdamage",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxdamage",
+      "collected_at": "2026-12-22T12:11:15Z",
+      "latest_release": {
+        "tag": "libXdamage-1.1.7",
+        "date": "2026-01-25",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "Other",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 2,
+      "languages": [
+        "C 66.0%",
+        "Meson 13.9%",
+        "M4Sugar 10.8%",
+        "Makefile 7.8%"
+      ],
+      "last_commit": "2026-11-23"
+    },
+    {
+      "category": "Low level",
+      "name": "XFixes",
+      "host": "gitlab.freedesktop.org",
+      "path": "xorg/lib/libxfixes",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libxfixes",
+      "collected_at": "2026-12-22T12:11:16Z",
+      "latest_release": {
+        "tag": "libXfixes-6.0.2",
+        "date": "2025-09-01",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 1,
+      "languages": [
+        "C 85.5%",
+        "Meson 6.3%",
+        "M4Sugar 4.4%",
+        "Makefile 3.2%"
+      ],
+      "last_commit": "2026-11-23"
+    },
+    {
+      "category": "Low level",
+      "name": "PipeWire",
+      "host": "gitlab.freedesktop.org",
+      "path": "pipewire/pipewire",
+      "url": "https://gitlab.freedesktop.org/pipewire/pipewire",
+      "collected_at": "2026-12-22T12:11:17Z",
+      "latest_release": {
+        "tag": "1.6.12",
+        "date": "2026-11-26",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 469,
+      "languages": [
+        "C 97.6%",
+        "Meson 1.2%",
+        "C++ 0.9%",
+        "Python 0.2%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Low level",
+      "name": "wayland-protocols",
+      "host": "gitlab.freedesktop.org",
+      "path": "wayland/wayland-protocols",
+      "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols",
+      "collected_at": "2026-12-22T12:11:17Z",
+      "latest_release": {
+        "tag": "1.50",
+        "date": "2026-10-29",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": null,
+      "license": "MIT License",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 97,
+      "languages": [
+        "Meson 91.3%",
+        "Shell 5.3%",
+        "Python 3.3%"
+      ],
+      "last_commit": "2026-12-10"
+    },
+    {
+      "category": "Low level",
+      "name": "GStreamer",
+      "host": "gitlab.freedesktop.org",
+      "path": "gstreamer/gstreamer",
+      "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
+      "collected_at": "2026-12-22T12:11:18Z",
+      "latest_release": {
+        "tag": "1.28.10",
+        "date": "2026-12-10",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": null,
+      "license": "GNU Lesser General Public License v2.1 only",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 271,
+      "languages": [
+        "C 78.5%",
+        "C++ 11.6%",
+        "C# 4.5%",
+        "Python 1.7%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Low level",
+      "name": "FFmpeg (mirror)",
+      "host": "github.com",
+      "path": "FFmpeg/FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "collected_at": "2026-12-22T12:11:18Z",
+      "latest_release": {
+        "tag": "n5.1.11",
+        "date": "2026-12-04",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://ffmpeg.org/",
+      "default_branch": "master",
+      "archived": false,
+      "license": "NOASSERTION",
+      "open_issues": 3,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 70137,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal",
+      "host": "github.com",
+      "path": "flatpak/xdg-desktop-portal",
+      "url": "https://github.com/flatpak/xdg-desktop-portal",
+      "collected_at": "2026-12-22T12:11:20Z",
+      "latest_release": {
+        "tag": "1.22.2",
+        "date": "2026-12-16",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://flatpak.github.io/xdg-desktop-portal/",
+      "default_branch": "main",
+      "archived": false,
+      "license": null,
+      "open_issues": 260,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 853,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-12-18"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-gnome",
+      "host": "gitlab.gnome.org",
+      "path": "GNOME/xdg-desktop-portal-gnome",
+      "url": "https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome",
+      "collected_at": "2026-12-22T12:11:22Z",
+      "latest_release": {
+        "tag": "51.0",
+        "date": "2026-09-13",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": null,
+      "license": "GNU Lesser General Public License v2.1 only",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 22,
+      "languages": [
+        "C 98.3%",
+        "Meson 1.3%",
+        "CSS 0.3%",
+        "Shell 0.1%"
+      ],
+      "last_commit": "2026-12-16"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-gtk",
+      "host": "github.com",
+      "path": "flatpak/xdg-desktop-portal-gtk",
+      "url": "https://github.com/flatpak/xdg-desktop-portal-gtk",
+      "collected_at": "2026-12-22T12:11:24Z",
+      "latest_release": {
+        "tag": "1.15.3",
+        "date": "2025-03-21",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": "LGPL-2.1",
+      "open_issues": 106,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 177,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-09-01"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-kde",
+      "host": "invent.kde.org",
+      "path": "plasma/xdg-desktop-portal-kde",
+      "url": "https://invent.kde.org/plasma/xdg-desktop-portal-kde",
+      "collected_at": "2026-12-22T12:11:26Z",
+      "latest_release": {
+        "tag": "v6.8.4",
+        "date": "2026-12-01",
+        "kind": "tag"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": null,
+      "license": "Other",
+      "open_issues": null,
+      "open_issues_scope": "issues",
+      "stars": 16,
+      "languages": [
+        "C++ 80.4%",
+        "QML 15.6%",
+        "CMake 3.2%",
+        "Python 0.5%"
+      ],
+      "last_commit": "2026-12-22"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-wlr",
+      "host": "github.com",
+      "path": "emersion/xdg-desktop-portal-wlr",
+      "url": "https://github.com/emersion/xdg-desktop-portal-wlr",
+      "collected_at": "2026-12-22T12:11:26Z",
+      "latest_release": {
+        "tag": "v0.9.0",
+        "date": "2026-11-12",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "MIT",
+      "open_issues": 75,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 746,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-12-17"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-hyprland",
+      "host": "github.com",
+      "path": "hyprwm/xdg-desktop-portal-hyprland",
+      "url": "https://github.com/hyprwm/xdg-desktop-portal-hyprland",
+      "collected_at": "2026-12-22T12:11:28Z",
+      "latest_release": {
+        "tag": "v1.5.0",
+        "date": "2026-10-28",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "main",
+      "archived": false,
+      "license": "BSD-3-Clause",
+      "open_issues": 35,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 501,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-12-15"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-xapp",
+      "host": "github.com",
+      "path": "linuxmint/xdg-desktop-portal-xapp",
+      "url": "https://github.com/linuxmint/xdg-desktop-portal-xapp",
+      "collected_at": "2026-12-22T12:11:30Z",
+      "latest_release": {
+        "tag": "master.mint27",
+        "date": "2026-12-14",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": "https://xapp-project.org",
+      "default_branch": "master",
+      "archived": false,
+      "license": "LGPL-2.1",
+      "open_issues": 7,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 27,
+      "languages": [
+        "C"
+      ],
+      "last_commit": "2026-12-14"
+    },
+    {
+      "category": "Portal",
+      "name": "xdg-desktop-portal-lxqt",
+      "host": "github.com",
+      "path": "lxqt/xdg-desktop-portal-lxqt",
+      "url": "https://github.com/lxqt/xdg-desktop-portal-lxqt",
+      "collected_at": "2026-12-22T12:11:32Z",
+      "latest_release": {
+        "tag": "1.5.0",
+        "date": "2026-11-04",
+        "kind": "release"
+      },
+      "error": null,
+      "warnings": [],
+      "homepage": null,
+      "default_branch": "master",
+      "archived": false,
+      "license": "LGPL-2.1",
+      "open_issues": 7,
+      "open_issues_scope": "issues + pull requests",
+      "stars": 30,
+      "languages": [
+        "C++"
+      ],
+      "last_commit": "2026-11-04"
+    }
+  ]
+}

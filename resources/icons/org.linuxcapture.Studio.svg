@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b8bf0"/><stop offset="1" stop-color="#1557b0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 94V74a14 14 0 0 1 14-14h20"/>
+    <path d="M162 60h20a14 14 0 0 1 14 14v20"/>
+    <path d="M196 162v20a14 14 0 0 1-14 14h-20"/>
+    <path d="M94 196H74a14 14 0 0 1-14-14v-20"/>
+  </g>
+  <circle cx="128" cy="128" r="42" fill="#ffffff"/>
+  <circle cx="128" cy="128" r="26" fill="#d93025"/>
+</svg>

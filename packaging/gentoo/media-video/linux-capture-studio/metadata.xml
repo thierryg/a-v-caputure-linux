@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<use>
+		<flag name="avif">Save AVIF images</flag>
+		<flag name="pipewire">Capture on Wayland through the desktop portal, and record sound without a PulseAudio server</flag>
+	</use>
+</pkgmetadata>

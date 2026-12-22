@@ -1,0 +1,29 @@
+# Maintainer: Linux Capture Studio Developers <maintainers@example.invalid>
+pkgname=linux-capture-studio
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Screen capture and video recording for the Linux desktop'
+arch=(x86_64 aarch64)
+url='https://github.com/thierryg/a-v-caputure-linux'
+license=(MIT)
+depends=(qt6-base ffmpeg libpulse alsa-lib jack libpng libjpeg-turbo libtiff libwebp libavif
+         libpipewire wayland libxcb xcb-util-keysyms python hicolor-icon-theme)
+makedepends=(cmake ninja qt6-tools gtest)
+optdepends=('qt6-wayland: native Wayland windows'
+            'xdg-desktop-portal: capture on Wayland'
+            'python-dbus: shortcut registration on KDE Plasma'
+            'python-gobject: shortcut registration on GNOME and derivatives')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP') # package.sh packs the tree next to this file.
+
+build() {
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/usr -DLCS_MANAGE_DEPS=OFF
+    cmake --build build
+}
+check() { ctest --test-dir build -L '^unit$' --output-on-failure -j4; }
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    # pacman removes the program, not the script of the source installer.
+    rm "$pkgdir/usr/bin/linux-capture-studio-uninstall"
+}

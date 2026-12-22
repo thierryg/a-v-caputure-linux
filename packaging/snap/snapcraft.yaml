@@ -1,0 +1,116 @@
+# Strictly confined snap. Build it with: make package FORMATS=snap
+name: linux-capture-studio
+title: Linux Capture Studio
+summary: Screen capture and video recording for the Linux desktop
+description: |
+  Takes screenshots (PNG, JPEG, WebP, BMP, TIFF, AVIF) and records videos with sound
+  (MP4, MKV, WebM, MOV) on X11 and Wayland. Records a monitor, a region, or a window, and
+  mixes microphones and the system sound.
+
+  Recording sound needs a permission that the user grants once:
+  snap connect linux-capture-studio:audio-record
+version: '1.0.0'
+license: MIT
+website: https://github.com/thierryg/a-v-caputure-linux
+source-code: https://github.com/thierryg/a-v-caputure-linux
+issues: https://github.com/thierryg/a-v-caputure-linux/issues
+icon: org.linuxcapture.Studio.svg
+base: core24
+grade: stable
+confinement: strict
+compression: lzo
+platforms:
+  amd64:
+  arm64:
+
+slots:
+  control: # One instance; desktop shortcuts talk to it.
+    interface: dbus
+    bus: session
+    name: org.linuxcapture.Studio
+
+apps:
+  linux-capture-studio:
+    command: usr/bin/linux-capture-studio
+    common-id: org.linuxcapture.Studio
+    desktop: usr/share/applications/org.linuxcapture.Studio.desktop
+    extensions: [kde-neon-6]
+    slots: [control]
+    plugs: # The extension adds desktop, wayland, x11, opengl, and audio-playback.
+      - home
+      - removable-media
+      - audio-record
+      - pulseaudio
+      - pipewire
+      - jack1
+      - alsa
+      - hardware-observe # GPU detection
+      - screencast-legacy
+
+parts:
+  linux-capture-studio:
+    plugin: cmake
+    source: linux-capture-studio-1.0.0.tar.gz
+    cmake-generator: Ninja
+    cmake-parameters:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DLCS_MANAGE_DEPS=OFF
+      - -DLCS_BUILD_TESTS=OFF
+    build-packages:
+      - g++
+      - ninja-build
+      - pkg-config
+      - libxcb1-dev
+      - libxcb-shm0-dev
+      - libxcb-randr0-dev
+      - libxcb-composite0-dev
+      - libxcb-xfixes0-dev
+      - libxcb-keysyms1-dev
+      - x11proto-dev
+      - libavcodec-dev
+      - libavformat-dev
+      - libavutil-dev
+      - libswscale-dev
+      - libswresample-dev
+      - libpulse-dev
+      - libasound2-dev
+      - libjack-jackd2-dev
+      - libpipewire-0.3-dev
+      - libwayland-dev
+      - libpng-dev
+      - libjpeg-dev
+      - libtiff-dev
+      - zlib1g-dev
+      - libwebp-dev
+      - libavif-dev
+    stage-packages:
+      - libavcodec60
+      - libavformat60
+      - libavutil58
+      - libswscale7
+      - libswresample4
+      - libxcb-shm0
+      - libxcb-randr0
+      - libxcb-composite0
+      - libxcb-xfixes0
+      - libxcb-keysyms1
+      - libpulse0
+      - libasound2t64
+      - libjack-jackd2-0
+      - libpipewire-0.3-0t64
+      - libpipewire-0.3-modules
+      - libspa-0.2-modules
+      - libwebp7
+      - libavif16
+      - libtiff6
+      - va-driver-all
+    override-build: |
+      craftctl default
+      # The menu entry must name the command of the snap, and the icon a file inside it.
+      sed -i -e 's|^Exec=[^ ]*|Exec=linux-capture-studio|' \
+        -e 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/org.linuxcapture.Studio.svg|' \
+        "$CRAFT_PART_INSTALL/usr/share/applications/org.linuxcapture.Studio.desktop"
+      # Shortcuts, AppArmor, and /var/log are managed outside of the sandbox.
+      rm -f "$CRAFT_PART_INSTALL/usr/bin/linux-capture-studio-uninstall"
+    parse-info: [usr/share/metainfo/org.linuxcapture.Studio.metainfo.xml]
