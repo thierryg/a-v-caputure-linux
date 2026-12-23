@@ -9,6 +9,7 @@
 #include "gui/TargetSelector.h"
 
 #include <QDialog>
+#include <QImage>
 #include <QPointer>
 #include <QWidget>
 
@@ -17,9 +18,13 @@ class QLabel;
 class QPlainTextEdit;
 class QProgressBar;
 class QPushButton;
+class QTabBar;
 class QTableWidget;
 
 namespace lcs::gui {
+
+class FileActions;
+class MediaViewer;
 
 class ImagePage : public QWidget {
     Q_OBJECT
@@ -35,6 +40,9 @@ private:
     TargetSelector* target_;
     QLabel* preview_;
     QLabel* path_;
+    QPushButton* copy_;
+    FileActions* actions_;
+    QImage image_; ///< The last capture, in its original size.
 };
 
 class VideoPage : public QWidget {
@@ -82,6 +90,7 @@ private:
     QTableWidget* audio_;
 };
 
+/// Images and videos in separate tabs, with a preview of the selected one.
 class HistoryPage : public QWidget {
     Q_OBJECT
 public:
@@ -92,11 +101,18 @@ protected:
     void showEvent(QShowEvent* event) override;
 
 private:
+    /// Lists the entries of the current tab and selects \p path, or else the newest.
+    void fill(const QString& path);
+    void preview();
+    [[nodiscard]] bool videos() const;
     [[nodiscard]] QString selectedPath() const;
+
     AppController& controller_;
+    QTabBar* tabs_;
     QTableWidget* table_;
-    QLabel* empty_ = nullptr;
-    std::function<void()> update_; ///< Enables the buttons that make sense.
+    MediaViewer* viewer_;
+    QPushButton* clear_;
+    QString newest_; ///< First entry at the last refresh; tells a new capture apart.
 };
 
 class DiagnosticsPage : public QWidget {

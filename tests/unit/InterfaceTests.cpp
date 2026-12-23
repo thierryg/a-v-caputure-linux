@@ -2,6 +2,7 @@
 #include "TestSupport.h"
 #include "cli/CommandLine.h"
 #include "desktop/Autostart.h"
+#include "desktop/ExternalApplications.h"
 #include "desktop/GlobalShortcuts.h"
 #include "desktop/SingleInstance.h"
 #include "gui/RegionModel.h"
@@ -23,6 +24,67 @@ Result<CommandLine> parse(QStringList arguments) {
 }
 QStringList words(const char* text) {
     return QString::fromUtf8(text).split(QLatin1Char(' '), Qt::SkipEmptyParts);
+}
+
+TEST(ExternalApplications, ExpandsTheExecKey) {
+    const QString file = QStringLiteral("/tmp/a b%20.png");
+    const auto expand = [&file](const char* exec) {
+        return commandLine({QStringLiteral("x.desktop"), QStringLiteral("My App"),
+                            QStringLiteral("my-icon"), QString::fromUtf8(exec),
+                            QStringLiteral("/x.desktop")},
+                           file)
+            .join(QLatin1Char('|'))
+            .toStdString();
+    };
+    EXPECT_EQ(expand("gimp-2.10 %U"), "gimp-2.10|file:///tmp/a%20b%2520.png");
+    EXPECT_EQ(expand("app --name %c %i -- %f"),
+              "app|--name|My App|--icon|my-icon|--|/tmp/a b%20.png");
+    EXPECT_EQ(expand(R"("/opt/My App/run" "say \"hi\"" 100%% %F)"),
+              "/opt/My App/run|say \"hi\"|100%|/tmp/a b%20.png");
+    EXPECT_EQ(expand("viewer %m"), "viewer|/tmp/a b%20.png") << "the file is always passed";
+}
+
+TEST(ExternalApplications, FollowsTheAssociationsOfTheUser) {
+    const TempDir dir;
+    const ScopedEnv data("XDG_DATA_HOME", (dir / "data").string());
+    const ScopedEnv system("XDG_DATA_DIRS", (dir / "system").string());
+    const ScopedEnv config("XDG_CONFIG_HOME", (dir / "config").string());
+    const auto root = dir / "system/applications";
+    std::filesystem::create_directories(root / "vendor");
+    std::filesystem::create_directory_symlink("/usr/share/mime", dir / "system/mime");
+    std::filesystem::create_directories(dir / "data/applications");
+    std::filesystem::create_directories(dir / "config");
+    const auto entry = [](const std::string& name, const std::string& extra) {
+        return "[Desktop Entry]\nType=Application\nName=" + name + "\nExec=" + name + " %f\n" +
+               extra + "\n[Desktop Action new]\nName=Wrong\nExec=wrong\n";
+    };
+    writeFile(root / "alpha.desktop", entry("Alpha", "MimeType=image/png;image/jpeg;"));
+    writeFile(root / "vendor/beta.desktop", entry("Beta", "MimeType=image/png;"));
+    writeFile(root / "added.desktop", entry("Added", ""));
+    writeFile(root / "movie.desktop", entry("Movie", "MimeType=video/mp4;"));
+    writeFile(root / "gone.desktop", entry("Gone", "MimeType=image/png;"));
+    writeFile(dir / "data/applications/gone.desktop",
+              entry("Gone", "MimeType=image/png;\nHidden=true"));
+    writeFile(root / "missing.desktop", entry("M", "MimeType=image/png;\nTryExec=/nonexistent"));
+    writeFile(root / "removed.desktop", entry("Removed", "MimeType=image/png;"));
+    writeFile(dir / "config/mimeapps.list",
+              "[Default Applications]\nimage/png=vendor-beta.desktop\n"
+              "[Added Associations]\nimage/png=added.desktop;\n"
+              "[Removed Associations]\nimage/png=removed.desktop;\n");
+    QStringList names;
+    for (const auto& application : applicationsFor(QStringLiteral("/tmp/picture.png"))) {
+        names << application.name;
+    }
+    EXPECT_EQ(names.join(QLatin1Char(' ')).toStdString(), "Beta Added Alpha");
+    const auto alpha =
+        findApplication({QStringLiteral("none.desktop"), QStringLiteral("gone.desktop"),
+                         QStringLiteral("alpha.desktop")});
+    ASSERT_TRUE(alpha);
+    EXPECT_EQ(alpha->name, QStringLiteral("Alpha"));
+    EXPECT_FALSE(findApplication({QStringLiteral("missing.desktop")}));
+    const auto movies = applicationsFor(QStringLiteral("/tmp/video.mp4"));
+    ASSERT_EQ(movies.size(), 1);
+    EXPECT_EQ(movies.front().id, QStringLiteral("movie.desktop"));
 }
 
 TEST(CommandLine, DefaultsToTheInterface) {

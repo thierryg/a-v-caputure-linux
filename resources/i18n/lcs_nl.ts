@@ -49,6 +49,10 @@
         <source>Project page and license…</source>
         <translation>Projectpagina en licentie…</translation>
     </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licentie: %1</translation>
+    </message>
 </context>
 <context>
     <name>lcs::gui::Application</name>
@@ -168,14 +172,56 @@
     </message>
 </context>
 <context>
+    <name>lcs::gui::FileActions</name>
+    <message>
+        <source>Open</source>
+        <translation>Openen</translation>
+    </message>
+    <message>
+        <source>Open with</source>
+        <translation>Openen met</translation>
+    </message>
+    <message>
+        <source>Show in the folder</source>
+        <translation>In de map tonen</translation>
+    </message>
+    <message>
+        <source>Opens the file in the default application.</source>
+        <translation>Opent het bestand in de standaardtoepassing.</translation>
+    </message>
+    <message>
+        <source>Opens the file manager and selects the file.</source>
+        <translation>Opent de bestandsbeheerder en selecteert het bestand.</translation>
+    </message>
+    <message>
+        <source>%1 could not be started.</source>
+        <translation>%1 kon niet worden gestart.</translation>
+    </message>
+    <message>
+        <source>Other application…</source>
+        <translation>Andere toepassing…</translation>
+    </message>
+    <message>
+        <source>Open in GIMP</source>
+        <translation>Openen in GIMP</translation>
+    </message>
+    <message>
+        <source>GIMP is not installed.</source>
+        <translation>GIMP is niet geïnstalleerd.</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::GalleryPage</name>
+    <message>
+        <source>No capture yet. Your images and videos will be shown here.</source>
+        <translation>Nog geen opname. Uw afbeeldingen en video’s worden hier getoond.</translation>
+    </message>
+</context>
+<context>
     <name>lcs::gui::HistoryPage</name>
     <message>
         <source>Date</source>
         <translation>Datum</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>Type</translation>
     </message>
     <message>
         <source>Duration</source>
@@ -186,14 +232,6 @@
         <translation>Bestand</translation>
     </message>
     <message>
-        <source>Open</source>
-        <translation>Openen</translation>
-    </message>
-    <message>
-        <source>Open the folder</source>
-        <translation>Map openen</translation>
-    </message>
-    <message>
         <source>Clear the history</source>
         <translation>Geschiedenis wissen</translation>
     </message>
@@ -202,20 +240,24 @@
         <translation>Alle items vergeten? De opgenomen bestanden blijven behouden.</translation>
     </message>
     <message>
-        <source>Video</source>
-        <translation>Video</translation>
-    </message>
-    <message>
-        <source>Image</source>
-        <translation>Afbeelding</translation>
-    </message>
-    <message>
         <source>The file was moved or deleted.</source>
         <translation>Het bestand is verplaatst of verwijderd.</translation>
     </message>
     <message>
-        <source>No capture yet. Your images and videos will be listed here.</source>
-        <translation>Nog geen opnamen. Uw afbeeldingen en video’s verschijnen hier.</translation>
+        <source>Images (%1)</source>
+        <translation>Afbeeldingen (%1)</translation>
+    </message>
+    <message>
+        <source>Videos (%1)</source>
+        <translation>Video’s (%1)</translation>
+    </message>
+    <message>
+        <source>No video yet.</source>
+        <translation>Nog geen video.</translation>
+    </message>
+    <message>
+        <source>No image yet.</source>
+        <translation>Nog geen afbeelding.</translation>
     </message>
 </context>
 <context>
@@ -271,6 +313,10 @@
     <message>
         <source>Saved to %1</source>
         <translation>Opgeslagen in %1</translation>
+    </message>
+    <message>
+        <source>Copy the image</source>
+        <translation>Afbeelding kopiëren</translation>
     </message>
 </context>
 <context>
@@ -361,6 +407,165 @@
     <message>
         <source>Settings saved</source>
         <translation>Instellingen opgeslagen</translation>
+    </message>
+    <message>
+        <source>Gallery</source>
+        <translation>Galerij</translation>
+    </message>
+    <message>
+        <source>Image copied to the clipboard</source>
+        <translation>Afbeelding naar het klembord gekopieerd</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::MediaInfoPanel</name>
+    <message>
+        <source>%1 MP</source>
+        <translation>%1 MP</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Bestand</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation>Bestandsgrootte</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Formaat</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Resolutie</translation>
+    </message>
+    <message>
+        <source>Pixels</source>
+        <translation>Pixels</translation>
+    </message>
+    <message>
+        <source>Color depth</source>
+        <translation>Kleurdiepte</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bit(s) per pixel</source>
+        <translation>
+            <numerusform>%n bit per pixel</numerusform>
+            <numerusform>%n bits per pixel</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>Transparantie</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nee</translation>
+    </message>
+    <message>
+        <source>Colors used</source>
+        <translation>Gebruikte kleuren</translation>
+    </message>
+    <message>
+        <source>Counting…</source>
+        <translation>Bezig met tellen…</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Duur</translation>
+    </message>
+    <message>
+        <source>Frames per second</source>
+        <translation>Beelden per seconde (FPS)</translation>
+    </message>
+    <message>
+        <source>Number of frames</source>
+        <translation>Aantal beelden</translation>
+    </message>
+    <message>
+        <source>Video codec</source>
+        <translation>Videocodec</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bit(s) per channel</source>
+        <translation>
+            <numerusform>%n bit per kanaal</numerusform>
+            <numerusform>%n bits per kanaal</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Possible colors</source>
+        <translation>Mogelijke kleuren</translation>
+    </message>
+    <message>
+        <source>Pixel format</source>
+        <translation>Pixelformaat</translation>
+    </message>
+    <message>
+        <source>Color space</source>
+        <translation>Kleurruimte</translation>
+    </message>
+    <message>
+        <source>Bit rate</source>
+        <translation>Bitsnelheid</translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation>%1 kbit/s</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Geluid</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n channel(s)</source>
+        <translation>
+            <numerusform>%n kanaal</numerusform>
+            <numerusform>%n kanalen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Geen</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::MediaViewer</name>
+    <message>
+        <source>Copy the image</source>
+        <translation>Afbeelding kopiëren</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Dempen</translation>
+    </message>
+    <message>
+        <source>The file was moved or deleted.</source>
+        <translation>Het bestand is verplaatst of verwijderd.</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pauzeren</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Afspelen</translation>
     </message>
 </context>
 <context>

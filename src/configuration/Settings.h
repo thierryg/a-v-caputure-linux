@@ -37,7 +37,7 @@ struct Settings {
     struct Image {
         std::string directory; ///< Empty = XDG pictures directory + "/Screenshots".
         ImageEncodingOptions encoding;
-        bool copyToClipboard = false;
+        bool copyToClipboard = true;
         PostAction postAction = PostAction::None;
     } image;
 

@@ -32,9 +32,9 @@ shot() { # NAME
         -frames:v 1 "$output/$1.png"
 }
 xdotool mousemove --window "$window" 90 40 click 1
-names=(image-capture video-recording capture-source settings history diagnostics about)
+names=(image-capture video-recording gallery capture-source settings history diagnostics about)
 for name in "${names[@]}"; do shot "$name"; xdotool key --window "$window" Down; done
-xdotool mousemove --window "$window" 582 456 click 1 # "Project page and license…"
+xdotool mousemove --window "$window" 582 651 click 1 # "Project page and license…"
 dialog=
 for ((i = 0; i < 50; i++)); do
     dialog=$(xdotool search --onlyvisible --name '^About Linux Capture Studio$' | tail -n 1) && [[ -n $dialog ]] && break

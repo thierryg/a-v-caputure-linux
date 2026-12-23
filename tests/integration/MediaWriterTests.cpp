@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 /// Writes real files with FFmpeg and verifies them with the ffprobe and ffmpeg programs.
 #include "TestSupport.h"
+#include "encoding/image/ImageEncoder.h"
 #include "encoding/video/EncoderSelector.h"
+#include "playback/MediaInfo.h"
+#include "playback/MediaPlayer.h"
+#include "playback/PictureLoader.h"
 
 #include <array>
 #include <cmath>
@@ -101,6 +105,65 @@ std::vector<Combination> combinations() {
     return all;
 }
 
+/// Collects what the player would show and play.
+struct Screen {
+    std::mutex mutex;
+    std::vector<Rgba> colors;
+    Size size;
+    std::atomic<int> finished{0};
+    std::atomic<int> failures{0};
+    MediaPlayer::Listener listener() {
+        return {[this](const Image& image) {
+                    const std::lock_guard lock(mutex);
+                    size = image.size();
+                    colors.push_back(pixelAt(image.view(), size.width / 2, size.height / 2));
+                },
+                [this] { ++finished; }, [this](const Error&) { ++failures; }};
+    }
+    std::size_t count() {
+        const std::lock_guard lock(mutex);
+        return colors.size();
+    }
+    bool shows(const Rgba& c) {
+        const std::lock_guard lock(mutex);
+        return !colors.empty() && std::abs(colors.back().r - c.r) < 20 &&
+               std::abs(colors.back().g - c.g) < 20 && std::abs(colors.back().b - c.b) < 20;
+    }
+};
+
+/// Consumes samples in real time, like a device with a buffer of 50 ms.
+class FakeSink final : public IPlaybackSink {
+public:
+    struct Control {
+        std::atomic<std::int64_t> samples{0};
+        std::atomic<int> peak{0};
+        std::atomic<int> flushes{0};
+    };
+    explicit FakeSink(std::shared_ptr<Control> control) : control_(std::move(control)) {}
+    Status write(std::span<const std::int16_t> samples) override {
+        end_ = std::max(end_, Clock::now()) +
+               std::chrono::microseconds(static_cast<std::int64_t>(samples.size()) / 2 * 1'000'000 /
+                                         kPlaybackRate);
+        for (const auto s : samples)
+            control_->peak = std::max(control_->peak.load(), std::abs(static_cast<int>(s)));
+        control_->samples += static_cast<std::int64_t>(samples.size()) / 2;
+        std::this_thread::sleep_until(end_ - std::chrono::milliseconds(50));
+        return {};
+    }
+    std::chrono::microseconds latency() override {
+        return std::max(std::chrono::microseconds{0},
+                        std::chrono::duration_cast<std::chrono::microseconds>(end_ - Clock::now()));
+    }
+    void flush() override {
+        end_ = {};
+        ++control_->flushes;
+    }
+
+private:
+    std::shared_ptr<Control> control_;
+    Clock::time_point end_{};
+};
+
 class EveryCombination : public testing::TestWithParam<Combination> {};
 TEST_P(EveryCombination, IsPlayable) {
     const TempDir dir;
@@ -118,6 +181,27 @@ TEST_P(EveryCombination, IsPlayable) {
     }
     ASSERT_TRUE(result) << result.error().describe();
     EXPECT_EQ(probe(file, "v:0", "stream=width,height"), "322,242");
+    const auto info = readVideoInfo(file);
+    ASSERT_TRUE(info);
+    EXPECT_EQ(info->frames, 2 * kFps);
+    EXPECT_NEAR(info->framesPerSecond, kFps, 0.1);
+    EXPECT_EQ(info->size.width, kSize.width);
+    EXPECT_EQ(info->bitsPerChannel, 8);
+    ASSERT_TRUE(info->audio);
+    EXPECT_EQ(info->audio->channels, options.audioChannels);
+    EXPECT_EQ(info->audio->sampleRate, options.audioSampleRate);
+    { // The gallery must play whatever the program records.
+        Screen screen;
+        auto player = MediaPlayer::open(file, screen.listener());
+        ASSERT_TRUE(player) << player.error().describe();
+        EXPECT_TRUE((*player)->hasAudio());
+        EXPECT_TRUE(eventually([&] { return screen.shows(kFirst); }));
+        (*player)->seek(std::chrono::milliseconds(1500));
+        EXPECT_TRUE(eventually([&] { return screen.shows(kSecond); }));
+        (*player)->seek(std::chrono::milliseconds(200));
+        EXPECT_TRUE(eventually([&] { return screen.shows(kFirst); }));
+        EXPECT_EQ(screen.failures, 0);
+    }
     const std::map<VideoCodec, std::string> video{{VideoCodec::H264, "h264"},
                                                   {VideoCodec::Hevc, "hevc"},
                                                   {VideoCodec::Av1, "av1"},
@@ -235,6 +319,104 @@ TEST(MediaWriter, ReportsAnUnwritablePath) {
     options.hardware = HardwareMode::SoftwareOnly;
     EXPECT_FALSE(
         createFfmpegMediaWriter()->open({"/nonexistent-lcs/clip.mp4", options, kSize, false}));
+}
+
+TEST(MediaPlayer, PlaysPicturesAndSoundInTime) {
+    const TempDir dir;
+    VideoEncodingOptions options;
+    options.container = Container::Mkv;
+    options.videoCodec = VideoCodec::Vp8;
+    options.audioCodec = AudioCodec::Flac;
+    options.framesPerSecond = kFps;
+    options.hardware = HardwareMode::SoftwareOnly;
+    const auto clip = writeClip(dir / "clip.mkv", options, true);
+    if (!clip)
+        GTEST_SKIP() << clip.error().message();
+    Screen screen;
+    auto control = std::make_shared<FakeSink::Control>();
+    auto opened = MediaPlayer::open(dir / "clip.mkv", screen.listener(), [control] {
+        return Result<std::unique_ptr<IPlaybackSink>>(std::make_unique<FakeSink>(control));
+    });
+    ASSERT_TRUE(opened);
+    auto& player = **opened;
+    ASSERT_TRUE(eventually([&] { return screen.count() == 1; })) << "the first picture, paused";
+    EXPECT_FALSE(player.playing());
+    EXPECT_EQ(control->samples, 0);
+
+    const auto start = Clock::now();
+    player.play();
+    ASSERT_TRUE(eventually([&] { return player.position() > std::chrono::milliseconds(500); }));
+    player.pause();
+    const auto paused = player.position();
+    ASSERT_TRUE(eventually([&] { return control->flushes > 0; })) << "silence at once";
+    std::this_thread::sleep_for(std::chrono::milliseconds(150));
+    EXPECT_EQ(player.position(), paused);
+    player.play();
+    ASSERT_TRUE(eventually([&] { return screen.finished == 1; }));
+    const std::chrono::duration<double> elapsed = Clock::now() - start;
+    EXPECT_GT(elapsed.count(), 1.9);
+    EXPECT_LT(elapsed.count(), 3.5);
+    EXPECT_FALSE(player.playing());
+    EXPECT_EQ(player.position(), player.duration());
+    EXPECT_TRUE(screen.shows(kSecond));
+    EXPECT_GT(screen.count(), 35U) << "most of the 50 pictures";
+    EXPECT_NEAR(static_cast<double>(control->samples) / kPlaybackRate, 2.0, 0.3);
+    EXPECT_GT(control->peak, 10000);
+
+    player.play(); // Starts again.
+    ASSERT_TRUE(eventually([&] { return screen.shows(kFirst); }));
+    EXPECT_LT(player.position(), std::chrono::seconds(1));
+    EXPECT_EQ(screen.failures, 0);
+}
+
+TEST(MediaPlayer, PlaysSilentlyWithoutADeviceAndReducesPictures) {
+    const TempDir dir;
+    VideoEncodingOptions options;
+    options.container = Container::Mkv;
+    options.videoCodec = VideoCodec::Vp8;
+    options.audioCodec = AudioCodec::Flac;
+    options.framesPerSecond = kFps;
+    options.hardware = HardwareMode::SoftwareOnly;
+    if (const auto clip = writeClip(dir / "clip.mkv", options, true); !clip)
+        GTEST_SKIP() << clip.error().message();
+    Screen screen;
+    auto player = MediaPlayer::open(dir / "clip.mkv", screen.listener(), [] {
+        return Result<std::unique_ptr<IPlaybackSink>>(Error(ErrorCode::AudioUnavailable, "none"));
+    });
+    ASSERT_TRUE(player);
+    (*player)->setBounds({161, 1000});
+    (*player)->seek(std::chrono::milliseconds(1700));
+    (*player)->play();
+    ASSERT_TRUE(eventually([&] { return screen.finished == 1; }));
+    EXPECT_EQ(screen.size.width, 161);
+    EXPECT_EQ(screen.size.height, 121);
+}
+
+TEST(MediaPlayer, RejectsAFileThatIsNoVideo) {
+    const TempDir dir;
+    writeFile(dir / "clip.mp4", "not a video");
+    EXPECT_FALSE(MediaPlayer::open(dir / "clip.mp4", {}));
+    EXPECT_FALSE(loadPicture(dir / "clip.mp4"));
+    EXPECT_FALSE(loadPicture(dir / "absent.png"));
+}
+
+TEST(PictureLoader, ReadsEveryImageFormat) {
+    const TempDir dir;
+    for (const auto format : availableImageFormats()) {
+        ImageEncodingOptions options;
+        options.format = format;
+        const auto bytes = encodeImage(solid({64, 48}, kFirst), options);
+        ASSERT_TRUE(bytes);
+        const auto file = dir / ("image." + std::string(extensionOf(format)));
+        writeFile(file, std::string(bytes->begin(), bytes->end()));
+        const auto image = loadPicture(file);
+        ASSERT_TRUE(image) << file << image.error().describe();
+        EXPECT_EQ(image->size().width, 64);
+        const Rgba color = pixelAt(image->view(), 30, 20);
+        EXPECT_NEAR(color.r, kFirst.r, 12) << file;
+        EXPECT_NEAR(color.g, kFirst.g, 12) << file;
+        EXPECT_NEAR(color.b, kFirst.b, 12) << file;
+    }
 }
 
 TEST(EncoderProbe, MatchesReality) {

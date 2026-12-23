@@ -9,6 +9,7 @@ pkg_check_modules(XCB REQUIRED IMPORTED_TARGET
 pkg_check_modules(LIBAV REQUIRED IMPORTED_TARGET
   libavcodec>=58.91 libavformat>=58.45 libavutil>=56.51 libswscale libswresample)
 pkg_check_modules(PULSE REQUIRED IMPORTED_TARGET libpulse)
+pkg_check_modules(PULSE_SIMPLE REQUIRED IMPORTED_TARGET libpulse-simple)
 pkg_check_modules(IMAGE REQUIRED IMPORTED_TARGET libpng libjpeg libtiff-4 zlib)
 
 # lcs_optional(<FEATURE> <pkg-config module>...): honors LCS_WITH_<FEATURE>.

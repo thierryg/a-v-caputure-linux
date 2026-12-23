@@ -51,7 +51,7 @@ linux-capture-studio --set general.language=fr --set video.container=mkv
 | `image.avifQuality` | 0 – 100 | `80` |
 | `image.avifSpeed` | 0 (slow) – 10 (fast) | `8` |
 | `image.embedMetadata` | Store program name and time | `true` |
-| `image.copyToClipboard` | Also copy the image | `false` |
+| `image.copyToClipboard` | Also copy the image. A file without `schemaVersion` 2 is switched to `true` once | `true` |
 | `image.postAction` | `none`, `open-file`, `open-folder` | `none` |
 | `video.directory` | Folder for videos; empty = videos directory + `/Captures` | empty |
 | `video.container` | `mp4`, `mkv`, `webm`, `mov` | `mp4` |

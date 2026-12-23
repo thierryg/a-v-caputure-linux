@@ -43,9 +43,10 @@ Each layer is one or more static libraries. The link dependencies in CMake defin
 | Capture | `lcs_capture`, `lcs_portal` | `src/capture` | X11, native Wayland, portal and PipeWire | XCB, Wayland, PipeWire, Qt D-Bus |
 | Audio | `lcs_audio` | `src/audio` | Sound sources, mixing | libpulse, PipeWire, JACK, ALSA |
 | Encoding | `lcs_encoding` | `src/encoding` | Image files; video through FFmpeg | libav\*, libpng, libjpeg, libwebp, libtiff, libavif |
+| Playback | `lcs_playback` | `src/playback` | Player for the gallery, reading files back | libav\*, libpulse, ALSA, libavif |
 | Use cases | `lcs_application` | `src/application` | Screenshot, recording, output policy | None |
 | Platform and configuration | `lcs_platform`, `lcs_configuration`, `lcs_services` | `src/platform`, `src/configuration`, `src/diagnostics` | Session detection, backend choice, settings, history, diagnostics | Qt Core |
-| Desktop | `lcs_desktop` | `src/desktop` | Notifications, shortcuts, autostart, single instance | Qt D-Bus, XCB |
+| Desktop | `lcs_desktop` | `src/desktop` | Notifications, shortcuts, autostart, single instance, other applications | Qt D-Bus, XCB |
 | Presentation | `lcs_gui` | `src/gui`, `src/cli` | Windows, command line | Qt Widgets |
 | Composition root | executable | `src/main.cpp` | The only place that names concrete classes | All |
 

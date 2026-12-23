@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 #include "core/Logger.h"
 #include "core/ProjectInfo.h"
+#include "gui/FileActions.h"
 #include "gui/Icons.h"
+#include "gui/MediaViewer.h"
 #include "gui/Pages.h"
 #include "gui/Text.h"
 
@@ -19,10 +21,14 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QSaveFile>
+#include <QSignalBlocker>
+#include <QSplitter>
+#include <QTabBar>
 #include <QTableWidget>
 #include <QTime>
 #include <QUrl>
 #include <QVBoxLayout>
+#include <algorithm>
 
 namespace lcs::gui {
 namespace {
@@ -109,46 +115,38 @@ void SourcesPage::refresh() {
     }
 }
 
+namespace {
+enum HistoryColumn { kDate, kDuration, kFile };
+enum HistoryTab { kImages, kVideos };
+} // namespace
+
 HistoryPage::HistoryPage(AppController& controller, QWidget* parent)
-    : QWidget(parent), controller_(controller),
-      table_(makeTable({tr("Date"), tr("Type"), tr("Duration"), tr("File")})) {
+    : QWidget(parent), controller_(controller), tabs_(new QTabBar(this)),
+      table_(makeTable({tr("Date"), tr("Duration"), tr("File")})),
+      viewer_(new MediaViewer(controller, this)),
+      clear_(new QPushButton(tr("Clear the history"), this)) {
+    tabs_->setObjectName(QStringLiteral("historyTabs"));
+    table_->setObjectName(QStringLiteral("historyTable"));
+    tabs_->addTab(icon(Glyph::Camera), QString());
+    tabs_->addTab(icon(Glyph::Video), QString());
+    tabs_->setExpanding(false);
+    auto* header = new QHBoxLayout;
+    header->addWidget(tabs_, 1);
+    header->addWidget(clear_);
+    auto* splitter = new QSplitter(Qt::Vertical, this);
+    splitter->addWidget(table_);
+    splitter->addWidget(viewer_);
+    splitter->setChildrenCollapsible(false);
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 3);
     auto* layout = new QVBoxLayout(this);
-    layout->addWidget(table_, 1);
-    empty_ = new QLabel(tr("No capture yet. Your images and videos will be listed here."));
-    empty_->setAlignment(Qt::AlignCenter);
-    empty_->setWordWrap(true);
-    layout->addWidget(empty_, 1);
-    auto* open = new QPushButton(tr("Open"));
-    auto* folder = new QPushButton(tr("Open the folder"));
-    auto* clear = new QPushButton(tr("Clear the history"));
-    auto* row = new QHBoxLayout;
-    row->addWidget(open);
-    row->addWidget(folder);
-    row->addStretch(1);
-    row->addWidget(clear);
-    layout->addLayout(row);
-    update_ = [this, open, folder, clear] {
-        const bool selected = !selectedPath().isEmpty();
-        open->setEnabled(selected && QFileInfo::exists(selectedPath()));
-        folder->setEnabled(selected);
-        clear->setEnabled(table_->rowCount() > 0);
-        table_->setVisible(table_->rowCount() > 0);
-        empty_->setVisible(table_->rowCount() == 0);
-    };
-    connect(table_, &QTableWidget::itemSelectionChanged, this, update_);
-    const auto openSelected = [this] {
-        if (const QString path = selectedPath(); !path.isEmpty()) {
-            QDesktopServices::openUrl(QUrl::fromLocalFile(path));
-        }
-    };
-    connect(open, &QPushButton::clicked, this, openSelected);
-    connect(table_, &QTableWidget::cellDoubleClicked, this, openSelected);
-    connect(folder, &QPushButton::clicked, this, [this] {
-        if (const QString path = selectedPath(); !path.isEmpty()) {
-            QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath()));
-        }
-    });
-    connect(clear, &QPushButton::clicked, this, [this] {
+    layout->addLayout(header);
+    layout->addWidget(splitter, 1);
+
+    connect(tabs_, &QTabBar::currentChanged, this, [this] { fill({}); });
+    connect(table_, &QTableWidget::itemSelectionChanged, this, &HistoryPage::preview);
+    connect(table_, &QTableWidget::cellDoubleClicked, &viewer_->actions(), &FileActions::open);
+    connect(clear_, &QPushButton::clicked, this, [this] {
         if (QMessageBox::question(this, tr("Clear the history"),
                                   tr("Forget all entries? The captured files are kept.")) ==
             QMessageBox::Yes) {
@@ -158,6 +156,13 @@ HistoryPage::HistoryPage(AppController& controller, QWidget* parent)
             refresh();
         }
     });
+    const auto refreshIfVisible = [this] {
+        if (isVisible()) {
+            refresh();
+        }
+    };
+    connect(&controller, &AppController::screenshotSaved, this, refreshIfVisible);
+    connect(&controller, &AppController::recordingSaved, this, refreshIfVisible);
 }
 
 void HistoryPage::showEvent(QShowEvent* event) {
@@ -165,30 +170,71 @@ void HistoryPage::showEvent(QShowEvent* event) {
     refresh();
 }
 
+bool HistoryPage::videos() const {
+    return tabs_->currentIndex() == kVideos;
+}
+
 void HistoryPage::refresh() {
-    table_->setRowCount(0);
-    for (const auto& entry : controller_.history().entries()) {
-        addRow(*table_, {QLocale().toString(entry.created, QLocale::ShortFormat),
-                         entry.video ? tr("Video") : tr("Image"),
-                         entry.video ? QTime(0, 0)
-                                           .addMSecs(static_cast<int>(entry.durationMs))
-                                           .toString(QStringLiteral("HH:mm:ss"))
-                                     : QString(),
-                         entry.path});
-        if (!QFileInfo::exists(entry.path)) {
-            auto* item = table_->item(table_->rowCount() - 1, 3);
-            item->setToolTip(tr("The file was moved or deleted."));
-            item->setForeground(palette().color(QPalette::Disabled, QPalette::Text));
+    const auto& entries = controller_.history().entries();
+    const auto videoCount = std::count_if(entries.begin(), entries.end(),
+                                          [](const HistoryEntry& entry) { return entry.video; });
+    tabs_->setTabText(kImages, tr("Images (%1)").arg(entries.size() - videoCount));
+    tabs_->setTabText(kVideos, tr("Videos (%1)").arg(videoCount));
+    clear_->setEnabled(!entries.isEmpty());
+
+    QString selected = selectedPath();
+    const QString newest = entries.isEmpty() ? QString() : entries.first().path;
+    if (newest != newest_ && !entries.isEmpty()) { // Show what was captured last.
+        const QSignalBlocker blocker(tabs_);
+        tabs_->setCurrentIndex(entries.first().video ? kVideos : kImages);
+        selected = newest;
+    }
+    newest_ = newest;
+    fill(selected);
+}
+
+void HistoryPage::fill(const QString& path) {
+    {
+        const QSignalBlocker blocker(table_);
+        table_->setRowCount(0);
+        table_->setColumnHidden(kDuration, !videos());
+        int selected = 0;
+        for (const auto& entry : controller_.history().entries()) {
+            if (entry.video != videos()) {
+                continue;
+            }
+            const int row = table_->rowCount();
+            addRow(*table_, {QLocale().toString(entry.created, QLocale::ShortFormat),
+                             QTime(0, 0)
+                                 .addMSecs(static_cast<int>(entry.durationMs))
+                                 .toString(QStringLiteral("HH:mm:ss")),
+                             entry.path});
+            if (!QFileInfo::exists(entry.path)) {
+                auto* item = table_->item(row, kFile);
+                item->setToolTip(tr("The file was moved or deleted."));
+                item->setForeground(palette().color(QPalette::Disabled, QPalette::Text));
+            }
+            if (entry.path == path && selected == 0) {
+                selected = row;
+            }
+        }
+        if (table_->rowCount() > 0) {
+            table_->selectRow(selected);
         }
     }
-    if (table_->rowCount() > 0) {
-        table_->selectRow(0);
+    preview();
+}
+
+void HistoryPage::preview() {
+    if (const QString path = selectedPath(); !path.isEmpty()) {
+        viewer_->showMedia(path, videos());
+    } else {
+        viewer_->clear(videos() ? tr("No video yet.") : tr("No image yet."));
     }
-    update_();
 }
 
 QString HistoryPage::selectedPath() const {
-    const auto rows = table_->selectionModel()->selectedRows(3);
+    const auto rows = table_->selectionModel()->selectedRows(kFile);
     return rows.isEmpty() ? QString() : rows.first().data().toString();
 }
 
@@ -272,11 +318,12 @@ namespace {
 QString aboutText() {
     const QString link =
         QStringLiteral("<a href=\"%1\">%1</a>").arg(QLatin1String(project::kHomepage));
-    return QStringLiteral("<h2>%1</h2><p>%2</p><p>%3</p><p>%4</p><p>%5</p>")
+    return QStringLiteral("<h2>%1</h2><p>%2</p><p>%3</p><p>%4</p><p><b>%5</b></p><p>%6</p>")
         .arg(QLatin1String(project::kName),
              AboutPage::tr("Version %1").arg(QLatin1String(project::kVersion)),
              AboutPage::tr("Screen capture and video recording for the Linux desktop."),
              AboutPage::tr("Project page: %1").arg(link),
+             AboutPage::tr("License: %1").arg(QStringLiteral("MIT")),
              AboutPage::tr(
                  "Released under the MIT License. This program uses Qt, FFmpeg, PipeWire, "
                  "libxcb, PulseAudio, JACK, ALSA, libpng, libjpeg-turbo, libtiff, libwebp, and "
@@ -293,6 +340,18 @@ QLabel* aboutLabel() {
     return text;
 }
 
+QPlainTextEdit* licenseText(const QString& name) {
+    auto* license = new QPlainTextEdit;
+    license->setObjectName(name);
+    license->setReadOnly(true);
+    license->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    QFile file(QStringLiteral(":/LICENSE"));
+    if (file.open(QIODevice::ReadOnly)) {
+        license->setPlainText(QString::fromUtf8(file.readAll()));
+    }
+    return license;
+}
+
 QLabel* aboutImage(int size) {
     auto* image = new QLabel;
     image->setPixmap(applicationIcon().pixmap(size, size));
@@ -306,14 +365,6 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     setObjectName(QStringLiteral("aboutDialog"));
     setWindowTitle(tr("About %1").arg(QLatin1String(project::kName)));
     setAttribute(Qt::WA_DeleteOnClose);
-    auto* license = new QPlainTextEdit;
-    license->setObjectName(QStringLiteral("licenseText"));
-    license->setReadOnly(true);
-    license->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    QFile file(QStringLiteral(":/LICENSE"));
-    if (file.open(QIODevice::ReadOnly)) {
-        license->setPlainText(QString::fromUtf8(file.readAll()));
-    }
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
     auto* open = buttons->addButton(tr("Open the project page"), QDialogButtonBox::ActionRole);
     connect(open, &QPushButton::clicked, this,
@@ -323,7 +374,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     layout->addWidget(aboutImage(96));
     layout->addWidget(aboutLabel());
     layout->addWidget(new QLabel(tr("License:")));
-    layout->addWidget(license, 1);
+    layout->addWidget(licenseText(QStringLiteral("licenseText")), 1);
     layout->addWidget(buttons);
     resize(720, 640);
 }
@@ -343,11 +394,10 @@ AboutPage::AboutPage(QWidget* parent) : QWidget(parent) {
     details->setObjectName(QStringLiteral("aboutButton"));
     connect(details, &QPushButton::clicked, this, [this] { AboutDialog::present(window()); });
     auto* layout = new QVBoxLayout(this);
-    layout->addStretch(1);
-    layout->addWidget(aboutImage(128));
+    layout->addWidget(aboutImage(96));
     layout->addWidget(aboutLabel());
+    layout->addWidget(licenseText(QStringLiteral("aboutLicense")), 1);
     layout->addWidget(details, 0, Qt::AlignCenter);
-    layout->addStretch(2);
 }
 
 } // namespace lcs::gui

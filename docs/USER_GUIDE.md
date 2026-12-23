@@ -23,6 +23,8 @@ Print followed by Enter takes the default target. Escape closes the window. Whil
 
 **Capture as…** asks for a file name first.
 
+Each capture is also copied to the clipboard; clear **Copy to the clipboard** if you do not want that. Below the picture, **Copy the image** copies it again, **Open** and **Open with** start another application such as GIMP, and **Show in the folder** selects the file in your file manager.
+
 ### Select a region
 
 Drag with the mouse. Drag inside the frame to move it, or its handles to resize it. The arrow keys move it by one pixel. **Capture**, next to the frame, or Enter confirms; **Cancel** or Escape gives up.
@@ -39,11 +41,19 @@ Drag with the mouse. Drag inside the frame to move it, or its handles to resize 
 
 On Wayland, your desktop asks which screen or window you want to share. This happens for each recording and cannot be turned off.
 
+## Gallery
+
+![Gallery page](images/gallery.png)
+
+*Gallery* shows the captured images and plays the captured videos. Select one in the strip at the bottom; the newest is on the left. The panel at the side shows the properties of the file: resolution, colors, number of frames, frame rate, codecs, and more. The gallery lists the files of the history that still exist, so clearing the history also empties the gallery.
+
+Videos play with sound through PulseAudio, PipeWire, or ALSA. On a system with only a JACK server they play silently.
+
 ## Sources, history, settings
 
 ![Capture sources page](images/capture-source.png)
 
-*Capture sources* lists monitors, windows, and sound sources. *History* lists recent files; clearing it does not delete the files.
+*Capture sources* lists monitors, windows, and sound sources. *History* lists recent images and videos in separate tabs and shows the selected one with its properties; clearing it does not delete the files. **Open in GIMP** is available for images if GIMP is installed.
 
 ![Settings page](images/settings.png)
 
@@ -72,4 +82,4 @@ See [Desktop integration](DESKTOP_INTEGRATION.md).
 
 ![Diagnostics page](images/diagnostics.png)
 
-The *Diagnostics* page shows what works on your computer. *About* shows the version and the address of the project; **Project page and license…** opens a window with the complete license. The tray menu has the same entry. See also [Troubleshooting](TROUBLESHOOTING.md).
+The *Diagnostics* page shows what works on your computer. *About* shows the version, the address of the project, and the license (MIT); **Project page and license…** opens a window with the complete license. The tray menu has the same entry. See also [Troubleshooting](TROUBLESHOOTING.md).

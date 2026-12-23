@@ -49,6 +49,10 @@
         <source>Project page and license…</source>
         <translation>Page du projet et licence…</translation>
     </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licence : %1</translation>
+    </message>
 </context>
 <context>
     <name>lcs::gui::Application</name>
@@ -168,14 +172,56 @@
     </message>
 </context>
 <context>
+    <name>lcs::gui::FileActions</name>
+    <message>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <source>Open with</source>
+        <translation>Ouvrir avec</translation>
+    </message>
+    <message>
+        <source>Show in the folder</source>
+        <translation>Afficher dans le dossier</translation>
+    </message>
+    <message>
+        <source>Opens the file in the default application.</source>
+        <translation>Ouvre le fichier dans l’application par défaut.</translation>
+    </message>
+    <message>
+        <source>Opens the file manager and selects the file.</source>
+        <translation>Ouvre le gestionnaire de fichiers et sélectionne le fichier.</translation>
+    </message>
+    <message>
+        <source>%1 could not be started.</source>
+        <translation>Impossible de démarrer %1.</translation>
+    </message>
+    <message>
+        <source>Other application…</source>
+        <translation>Autre application…</translation>
+    </message>
+    <message>
+        <source>Open in GIMP</source>
+        <translation>Ouvrir dans GIMP</translation>
+    </message>
+    <message>
+        <source>GIMP is not installed.</source>
+        <translation>GIMP n’est pas installé.</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::GalleryPage</name>
+    <message>
+        <source>No capture yet. Your images and videos will be shown here.</source>
+        <translation>Aucune capture pour l’instant. Vos images et vidéos s’afficheront ici.</translation>
+    </message>
+</context>
+<context>
     <name>lcs::gui::HistoryPage</name>
     <message>
         <source>Date</source>
         <translation>Date</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>Type</translation>
     </message>
     <message>
         <source>Duration</source>
@@ -186,14 +232,6 @@
         <translation>Fichier</translation>
     </message>
     <message>
-        <source>Open</source>
-        <translation>Ouvrir</translation>
-    </message>
-    <message>
-        <source>Open the folder</source>
-        <translation>Ouvrir le dossier</translation>
-    </message>
-    <message>
         <source>Clear the history</source>
         <translation>Effacer l’historique</translation>
     </message>
@@ -202,20 +240,24 @@
         <translation>Oublier toutes les entrées ? Les fichiers capturés sont conservés.</translation>
     </message>
     <message>
-        <source>Video</source>
-        <translation>Vidéo</translation>
-    </message>
-    <message>
-        <source>Image</source>
-        <translation>Image</translation>
-    </message>
-    <message>
         <source>The file was moved or deleted.</source>
         <translation>Le fichier a été déplacé ou supprimé.</translation>
     </message>
     <message>
-        <source>No capture yet. Your images and videos will be listed here.</source>
-        <translation>Aucune capture pour l’instant. Vos images et vos vidéos apparaîtront ici.</translation>
+        <source>Images (%1)</source>
+        <translation>Images (%1)</translation>
+    </message>
+    <message>
+        <source>Videos (%1)</source>
+        <translation>Vidéos (%1)</translation>
+    </message>
+    <message>
+        <source>No video yet.</source>
+        <translation>Aucune vidéo pour l’instant.</translation>
+    </message>
+    <message>
+        <source>No image yet.</source>
+        <translation>Aucune image pour l’instant.</translation>
     </message>
 </context>
 <context>
@@ -271,6 +313,10 @@
     <message>
         <source>Saved to %1</source>
         <translation>Enregistré dans %1</translation>
+    </message>
+    <message>
+        <source>Copy the image</source>
+        <translation>Copier l’image</translation>
     </message>
 </context>
 <context>
@@ -361,6 +407,165 @@
     <message>
         <source>Settings saved</source>
         <translation>Paramètres enregistrés</translation>
+    </message>
+    <message>
+        <source>Gallery</source>
+        <translation>Galerie</translation>
+    </message>
+    <message>
+        <source>Image copied to the clipboard</source>
+        <translation>Image copiée dans le presse-papiers</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::MediaInfoPanel</name>
+    <message>
+        <source>%1 MP</source>
+        <translation>%1 Mpx</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fichier</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation>Taille du fichier</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informations</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Résolution</translation>
+    </message>
+    <message>
+        <source>Pixels</source>
+        <translation>Pixels</translation>
+    </message>
+    <message>
+        <source>Color depth</source>
+        <translation>Profondeur de couleur</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bit(s) per pixel</source>
+        <translation>
+            <numerusform>%n bit par pixel</numerusform>
+            <numerusform>%n bits par pixel</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>Transparence</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Oui</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Colors used</source>
+        <translation>Nombre de couleurs</translation>
+    </message>
+    <message>
+        <source>Counting…</source>
+        <translation>Calcul en cours…</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Durée</translation>
+    </message>
+    <message>
+        <source>Frames per second</source>
+        <translation>Images par seconde (FPS)</translation>
+    </message>
+    <message>
+        <source>Number of frames</source>
+        <translation>Nombre d’images (frames)</translation>
+    </message>
+    <message>
+        <source>Video codec</source>
+        <translation>Codec vidéo</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bit(s) per channel</source>
+        <translation>
+            <numerusform>%n bit par canal</numerusform>
+            <numerusform>%n bits par canal</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Possible colors</source>
+        <translation>Couleurs possibles</translation>
+    </message>
+    <message>
+        <source>Pixel format</source>
+        <translation>Format de pixel</translation>
+    </message>
+    <message>
+        <source>Color space</source>
+        <translation>Espace colorimétrique</translation>
+    </message>
+    <message>
+        <source>Bit rate</source>
+        <translation>Débit</translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation>%1 kbit/s</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n channel(s)</source>
+        <translation>
+            <numerusform>%n canal</numerusform>
+            <numerusform>%n canaux</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Aucun</translation>
+    </message>
+</context>
+<context>
+    <name>lcs::gui::MediaViewer</name>
+    <message>
+        <source>Copy the image</source>
+        <translation>Copier l’image</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Couper le son</translation>
+    </message>
+    <message>
+        <source>The file was moved or deleted.</source>
+        <translation>Le fichier a été déplacé ou supprimé.</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Lire</translation>
     </message>
 </context>
 <context>

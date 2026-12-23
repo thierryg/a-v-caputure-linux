@@ -51,6 +51,8 @@ public:
     [[nodiscard]] const Settings& settings() const { return settings_; }
     /// Persists \p settings and applies what can change at run time.
     void updateSettings(const Settings& settings);
+    /// Replaces the content of the clipboard and emits imageCopied().
+    void copyToClipboard(const QImage& image);
 
     [[nodiscard]] const Environment& environment() const { return deps_.environment; }
     [[nodiscard]] ICaptureBackend* backend() const { return deps_.backend.get(); }
@@ -101,6 +103,7 @@ signals:
     void captureAboutToStart();
     void captureFinished();
     void countdown(int secondsLeft);
+    void imageCopied();
     void screenshotSaved(const QString& path, const QImage& preview);
     void recordingStateChanged(lcs::RecordingState state);
     void recordingProgress();

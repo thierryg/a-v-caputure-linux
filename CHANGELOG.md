@@ -2,6 +2,22 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Gallery: shows the captured images and plays the captured videos with sound.
+- Information about the selected image or video: resolution, colors, frames, frame rate, codecs, and more.
+- **Open with** lists the applications for the type of the file, such as GIMP or VLC; **Show in the folder** selects the file in the file manager of the desktop.
+- History: images and videos in separate tabs, with a preview and the information about the selected file.
+- **Open in GIMP** for images.
+- **Copy the image** on the capture page and in the gallery.
+- The About page shows the license, MIT, with its complete text.
+
+### Changed
+
+- Captures are copied to the clipboard by default. Settings saved by version 1.0.0 are switched on once; the option can be turned off again.
+
 ## [1.0.0] – 2026-12-22
 
 ### Added

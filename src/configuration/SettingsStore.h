@@ -26,7 +26,7 @@ public:
 /// renamed to config.json.corrupt instead of being overwritten.
 class JsonSettingsStore final : public ISettingsStore {
 public:
-    static constexpr int kSchemaVersion = 1;
+    static constexpr int kSchemaVersion = 2;
 
     explicit JsonSettingsStore(QString path) : path_(std::move(path)) {}
     [[nodiscard]] static QString defaultPath();

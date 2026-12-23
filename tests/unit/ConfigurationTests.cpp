@@ -58,6 +58,18 @@ TEST(Settings, PrintOfAnEarlierVersionOpensThePanel) {
     EXPECT_EQ(keys["capture-default"], "F9") << "a key chosen by the user stays";
 }
 
+TEST(Settings, CopyingIsOnByDefaultAndStaysOffOnceTurnedOff) {
+    EXPECT_TRUE(Settings{}.image.copyToClipboard);
+    const auto load = [](const char* json) {
+        return JsonSettingsStore::fromJson(QJsonDocument::fromJson(json).object())
+            .image.copyToClipboard;
+    };
+    EXPECT_TRUE(load(R"({"schemaVersion":1,"image":{"copyToClipboard":false}})"))
+        << "version 1 stored its default";
+    EXPECT_FALSE(load(R"({"schemaVersion":2,"image":{"copyToClipboard":false}})"))
+        << "a choice of the user stays";
+}
+
 TEST(Settings, DefaultsNeedNoCorrection) {
     Settings s;
     EXPECT_TRUE(s.sanitize().empty());

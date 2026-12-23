@@ -2,12 +2,16 @@
 /// Drives the real widgets with simulated input and a fake capture backend.
 #include "TestSupport.h"
 #include "core/ProjectInfo.h"
+#include "encoding/video/MediaWriter.h"
 #include "gui/Application.h"
+#include "gui/GalleryPage.h"
+#include "gui/MediaViewer.h"
 #include "gui/Pages.h"
 #include "gui/SettingsPage.h"
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QComboBox>
 #include <QDialog>
 #include <QKeySequenceEdit>
@@ -18,7 +22,9 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSignalSpy>
+#include <QSlider>
 #include <QSpinBox>
+#include <QTabBar>
 #include <QTableWidget>
 #include <QTest>
 #include <QToolBar>
@@ -105,6 +111,24 @@ private:
     std::shared_ptr<Control> control_;
 };
 
+/// One second of green at 10 frames per second. \return false without a VP8 encoder.
+bool writeGreenClip(const std::filesystem::path& clip) {
+    VideoEncodingOptions options;
+    options.container = Container::Mkv;
+    options.videoCodec = VideoCodec::Vp8;
+    options.framesPerSecond = 10;
+    options.hardware = HardwareMode::SoftwareOnly;
+    const auto encoder = createFfmpegMediaWriter();
+    if (!encoder->open({clip, options, {64, 48}, false}))
+        return false;
+    const Image green = solid({64, 48}, {0, 200, 0}, PixelFormat::BGRx);
+    const FrameView view = green.view();
+    for (int i = 0; i < 10; ++i)
+        EXPECT_TRUE(encoder->writeVideo(&view, i));
+    EXPECT_TRUE(encoder->finish());
+    return true;
+}
+
 /// Error has no default constructor, which QVariant::value() would need.
 ErrorCode codeOf(const QSignalSpy& failures) {
     return static_cast<const Error*>(failures[0][0].constData())->code();
@@ -160,6 +184,13 @@ struct Gui : testing::Test {
             throw std::runtime_error(std::string("no widget ") + name);
         return *widget;
     }
+    template <typename T>
+    static T& child(QWidget& parent) {
+        T* widget = parent.findChild<T*>();
+        if (!widget)
+            throw std::runtime_error("no such widget");
+        return *widget;
+    }
     static QWidget* overlay() {
         for (QWidget* w : QApplication::topLevelWidgets())
             if (w->objectName() == QLatin1String("selectorOverlay") && w->isVisible())
@@ -172,7 +203,7 @@ TEST_F(Gui, ShowsEverySection) {
     auto& window = launch();
     EXPECT_TRUE(window.isVisible());
     auto& sidebar = child<QListWidget>(window, "sidebar");
-    ASSERT_EQ(sidebar.count(), 7);
+    ASSERT_EQ(sidebar.count(), 8);
     for (int i = 0; i < sidebar.count(); ++i) {
         sidebar.setCurrentRow(i);
         QApplication::processEvents();
@@ -194,6 +225,155 @@ TEST_F(Gui, CapturesTheDesktopFromTheButton) {
     EXPECT_FALSE(controller->busy());
     EXPECT_TRUE(window.isVisible()) << "restored after hiding for the capture";
     EXPECT_EQ(controller->history().entries().size(), 1);
+}
+
+TEST_F(Gui, CopiesEachCaptureAndAgainOnRequest) {
+    auto& window = launch();
+    auto& copy = child<QPushButton>(window, "copyButton");
+    EXPECT_FALSE(copy.isEnabled()) << "nothing to copy yet";
+    QSignalSpy saved(controller.get(), &gui::AppController::screenshotSaved);
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    EXPECT_EQ(QApplication::clipboard()->image().size(), QSize(200, 100)) << "on by default";
+    QApplication::clipboard()->clear();
+    ASSERT_TRUE(copy.isEnabled());
+    copy.click();
+    EXPECT_EQ(QApplication::clipboard()->image().size(), QSize(200, 100)) << "not the preview";
+
+    Settings settings = controller->settings();
+    settings.image.copyToClipboard = false;
+    controller->updateSettings(settings);
+    QApplication::clipboard()->clear();
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    EXPECT_TRUE(QApplication::clipboard()->image().isNull());
+}
+
+TEST_F(Gui, GalleryShowsImagesAndPlaysVideos) {
+    const auto clip = dir / "clip.mkv";
+    if (!writeGreenClip(clip))
+        GTEST_SKIP() << "no VP8 encoder";
+    auto& window = launch();
+    auto& page = child<gui::GalleryPage>(window);
+    auto& list = child<QListWidget>(window, "galleryList");
+    auto& picture = child<gui::PictureView>(page, "mediaView");
+    auto& transport = child<QWidget>(page, "mediaTransport");
+    window.showPage(gui::MainWindow::Gallery);
+    EXPECT_EQ(list.count(), 0);
+    EXPECT_FALSE(transport.isVisible());
+
+    ASSERT_TRUE(controller->history().add(
+        {QString::fromStdString(clip.string()), true, QDateTime::currentDateTime(), 1000}));
+    ASSERT_TRUE(controller->history().add(
+        {QStringLiteral("/nonexistent/x.png"), false, QDateTime::currentDateTime(), 0}));
+    QSignalSpy saved(controller.get(), &gui::AppController::screenshotSaved);
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    ASSERT_EQ(list.count(), 2) << "deleted files are left out";
+    EXPECT_EQ(list.currentRow(), 0) << "the new capture is shown";
+    EXPECT_EQ(picture.picture().size(), QSize(200, 100));
+    EXPECT_FALSE(transport.isVisible());
+    QApplication::clipboard()->clear();
+    child<QPushButton>(page, "mediaCopy").click();
+    EXPECT_EQ(QApplication::clipboard()->image().size(), QSize(200, 100));
+
+    const auto& info = child<QLabel>(page, "mediaInfo");
+    ASSERT_TRUE(QTest::qWaitFor([&] {
+        return info.text().contains(QLatin1String("<b>Colors used</b><br>2<"));
+    })) << info.text().toStdString();
+    EXPECT_TRUE(info.text().contains(QString::fromUtf8("200 × 100 (2:1)")));
+
+    list.setCurrentRow(1);
+    EXPECT_TRUE(transport.isVisible());
+    ASSERT_TRUE(QTest::qWaitFor([&] {
+        return info.text().contains(QLatin1String("<b>Number of frames</b><br>10<"));
+    })) << info.text().toStdString();
+    EXPECT_TRUE(info.text().contains(QLatin1String("<b>Frames per second</b><br>10<")));
+    EXPECT_TRUE(info.text().contains(QString::fromUtf8("64 × 48 (4:3)")));
+    EXPECT_FALSE(info.text().contains(QLatin1String("Colors used")));
+    EXPECT_FALSE(child<QPushButton>(page, "mediaCopy").isVisible());
+    ASSERT_TRUE(QTest::qWaitFor([&] { return picture.picture().size() == QSize(64, 48); }));
+    EXPECT_GT(picture.picture().pixelColor(30, 20).green(), 170);
+    const auto& viewer = child<gui::MediaViewer>(page);
+    ASSERT_NE(viewer.player(), nullptr);
+    auto& play = child<QToolButton>(page, "mediaPlay");
+    play.click();
+    EXPECT_TRUE(viewer.player()->playing());
+    ASSERT_TRUE(QTest::qWaitFor([&] { return !viewer.player()->playing(); }));
+    EXPECT_EQ(child<QSlider>(page, "mediaSlider").value(), 1000);
+    play.click();
+    EXPECT_TRUE(viewer.player()->playing());
+    window.showPage(gui::MainWindow::About);
+    EXPECT_FALSE(viewer.player()->playing()) << "a hidden page is silent";
+}
+
+TEST_F(Gui, HistorySeparatesImagesAndVideosAndPreviewsThem) {
+    const auto clip = dir / "clip.mkv";
+    if (!writeGreenClip(clip))
+        GTEST_SKIP() << "no VP8 encoder";
+    auto& window = launch();
+    auto& page = child<gui::HistoryPage>(window);
+    auto& tabs = child<QTabBar>(page, "historyTabs");
+    auto& table = child<QTableWidget>(page, "historyTable");
+    auto& picture = child<gui::PictureView>(page, "mediaView");
+    const auto& info = child<QLabel>(page, "mediaInfo");
+    auto& gimp = child<QPushButton>(page, "openInGimp");
+    const auto now = QDateTime::currentDateTime();
+    ASSERT_TRUE(controller->history().add({QStringLiteral("/nonexistent/x.png"), false, now, 0}));
+    ASSERT_TRUE(
+        controller->history().add({QString::fromStdString(clip.string()), true, now, 1000}));
+    QSignalSpy saved(controller.get(), &gui::AppController::screenshotSaved);
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    window.showPage(gui::MainWindow::History);
+
+    EXPECT_EQ(tabs.tabText(0), QStringLiteral("Images (2)"));
+    EXPECT_EQ(tabs.tabText(1), QStringLiteral("Videos (1)"));
+    ASSERT_EQ(table.rowCount(), 2);
+    EXPECT_EQ(picture.picture().size(), QSize(200, 100));
+    EXPECT_TRUE(gimp.isVisible());
+    EXPECT_TRUE(info.text().contains(QString::fromUtf8("200 × 100")));
+    table.selectRow(1);
+    EXPECT_TRUE(picture.picture().isNull()) << "the file does not exist";
+    EXPECT_FALSE(gimp.isEnabled());
+    EXPECT_TRUE(info.text().isEmpty());
+
+    tabs.setCurrentIndex(1);
+    ASSERT_EQ(table.rowCount(), 1);
+    EXPECT_FALSE(gimp.isVisible()) << "GIMP is for images";
+    ASSERT_TRUE(QTest::qWaitFor([&] { return picture.picture().size() == QSize(64, 48); }));
+    ASSERT_TRUE(QTest::qWaitFor(
+        [&] { return info.text().contains(QLatin1String("<b>Number of frames</b><br>10<")); }));
+    child<QToolButton>(page, "mediaPlay").click();
+    EXPECT_TRUE(child<gui::MediaViewer>(page).player()->playing());
+
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    EXPECT_EQ(tabs.currentIndex(), 0) << "a new capture is shown";
+    EXPECT_EQ(table.rowCount(), 3);
+    EXPECT_EQ(picture.picture().size(), QSize(200, 100));
+}
+
+TEST_F(Gui, FileActionsFollowTheCapture) {
+    auto& window = launch();
+    auto* page = window.findChild<gui::ImagePage*>();
+    ASSERT_NE(page, nullptr);
+    for (const char* name : {"openFile", "openWith", "showInFolder"})
+        EXPECT_FALSE(child<QPushButton>(*page, name).isEnabled()) << name;
+    QSignalSpy saved(controller.get(), &gui::AppController::screenshotSaved);
+    controller->takeScreenshot({});
+    ASSERT_TRUE(saved.wait(5000));
+    for (const char* name : {"openFile", "openWith", "showInFolder"})
+        EXPECT_TRUE(child<QPushButton>(*page, name).isEnabled()) << name;
+}
+
+TEST_F(Gui, AboutPageShowsTheLicense) {
+    auto& window = launch();
+    window.showPage(gui::MainWindow::About);
+    EXPECT_TRUE(child<QLabel>(window, "aboutText").text().contains(QLatin1String("License: MIT")));
+    EXPECT_TRUE(child<QPlainTextEdit>(window, "aboutLicense")
+                    .toPlainText()
+                    .startsWith(QLatin1String("MIT License")));
 }
 
 TEST_F(Gui, AboutDialogShowsTheProjectPageAndTheLicense) {

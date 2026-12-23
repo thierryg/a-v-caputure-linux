@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /// \file Ffmpeg.h
-/// \brief RAII adapters over libav* shared by the encoder classes. Private to encoding/video.
+/// \brief RAII adapters over libav* shared by encoding/video and playback.
 #pragma once
 
 #include "core/Handle.h"

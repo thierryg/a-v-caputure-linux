@@ -39,6 +39,18 @@ if(LCS_HAVE_JACK) # The JACK server dictates its sample rate.
   target_link_libraries(lcs_audio PRIVATE PkgConfig::LIBAV)
 endif()
 
+add_library(lcs_playback STATIC playback/AudioSink.cpp playback/MediaInfo.cpp
+  playback/MediaPlayer.cpp
+  playback/PictureLoader.cpp playback/StreamDecoder.cpp)
+target_link_libraries(lcs_playback PUBLIC lcs_domain
+  PRIVATE lcs_encoding PkgConfig::LIBAV PkgConfig::PULSE_SIMPLE)
+foreach(feature ALSA AVIF)
+  if(LCS_HAVE_${feature})
+    target_link_libraries(lcs_playback PRIVATE PkgConfig::${feature})
+    target_compile_definitions(lcs_playback PRIVATE LCS_HAVE_${feature})
+  endif()
+endforeach()
+
 add_library(lcs_capture STATIC
   capture/PacedVideoCapture.cpp
   capture/x11/XcbConnection.cpp capture/x11/X11Desktop.cpp capture/x11/X11FrameGrabber.cpp
@@ -95,7 +107,7 @@ target_link_libraries(lcs_services
   PUBLIC lcs_application lcs_configuration lcs_platform lcs_portal PRIVATE PkgConfig::LIBAV)
 
 add_library(lcs_desktop STATIC
-  desktop/Autostart.cpp desktop/Notifier.cpp
+  desktop/Autostart.cpp desktop/ExternalApplications.cpp desktop/Notifier.cpp
   desktop/SingleInstance.h desktop/SingleInstance.cpp
   desktop/GlobalShortcuts.h desktop/X11Shortcuts.cpp
   desktop/PortalShortcuts.h desktop/PortalShortcuts.cpp)
@@ -105,12 +117,14 @@ target_link_libraries(lcs_desktop
 add_library(lcs_gui STATIC
   cli/CommandLine.h cli/CommandLine.cpp
   gui/AppController.h gui/AppController.cpp gui/Application.h gui/Application.cpp
-  gui/AudioSelector.cpp gui/CapturePanel.h gui/CapturePanel.cpp gui/Forms.h gui/Icons.cpp gui/ImagePage.cpp gui/InfoPages.cpp gui/MainWindow.h
+  gui/AudioSelector.cpp gui/CapturePanel.h gui/CapturePanel.cpp gui/FileActions.h gui/FileActions.cpp gui/Forms.h
+  gui/GalleryPage.h gui/GalleryPage.cpp gui/Icons.cpp gui/ImagePage.cpp gui/InfoPages.cpp gui/MainWindow.h
+  gui/MediaInfoPanel.h gui/MediaInfoPanel.cpp gui/MediaViewer.h gui/MediaViewer.cpp
   gui/MainWindow.cpp gui/Pages.h gui/RecordingIndicator.h gui/RecordingIndicator.cpp
   gui/RegionModel.cpp gui/RegionSelector.h gui/RegionSelector.cpp gui/SettingsPage.h
   gui/SettingsPage.cpp gui/TargetSelector.h gui/TargetSelector.cpp gui/Text.cpp
   gui/TrayController.h gui/TrayController.cpp gui/VideoPage.cpp)
-target_link_libraries(lcs_gui PUBLIC lcs_services lcs_desktop Qt6::Widgets)
+target_link_libraries(lcs_gui PUBLIC lcs_services lcs_desktop lcs_playback Qt6::Widgets)
 
 add_executable(linux-capture-studio main.cpp $<TARGET_OBJECTS:lcs_resources>)
 target_link_libraries(linux-capture-studio PRIVATE lcs_gui)

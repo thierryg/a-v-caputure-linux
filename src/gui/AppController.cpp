@@ -135,6 +135,11 @@ void AppController::updateSettings(const Settings& settings) {
     emit settingsChanged();
 }
 
+void AppController::copyToClipboard(const QImage& image) {
+    QGuiApplication::clipboard()->setImage(image);
+    emit imageCopied();
+}
+
 void AppController::applyRuntimeSettings() {
     Logger::instance().setLevel(
         parseLogLevel(settings_.diagnostics.logLevel).value_or(LogLevel::Info));
@@ -383,7 +388,7 @@ void AppController::storeImage(const std::shared_ptr<Image>& image, const Captur
             setBusy(false);
             const QImage preview = toQImage(*image);
             if (settings_.image.copyToClipboard) {
-                QGuiApplication::clipboard()->setImage(preview);
+                copyToClipboard(preview);
             }
             if (!saved) {
                 fail(saved.error());

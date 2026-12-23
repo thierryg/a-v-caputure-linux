@@ -21,6 +21,7 @@ public:
     enum Page {
         ImageCapture,
         VideoRecording,
+        Gallery,
         Sources,
         SettingsSection,
         History,

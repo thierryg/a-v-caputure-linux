@@ -20,7 +20,12 @@ enum class Glyph {
     About,
     Record,
     Pause,
-    Stop
+    Stop,
+    Gallery,
+    Copy,
+    Play,
+    Sound,
+    Muted
 };
 
 [[nodiscard]] QIcon applicationIcon();

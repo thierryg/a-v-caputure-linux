@@ -98,6 +98,30 @@ QIcon icon(Glyph glyph) {
             p.setBrush(color);
             p.drawRect(12, 12, 24, 24);
             break;
+        case Glyph::Gallery:
+            p.drawRoundedRect(5, 8, 38, 32, 3, 3);
+            p.drawEllipse(QPoint(15, 18), 3, 3);
+            p.drawPolyline(QPolygon({{6, 36}, {18, 26}, {24, 31}, {33, 20}, {42, 30}}));
+            break;
+        case Glyph::Copy:
+            p.drawRoundedRect(17, 17, 24, 24, 3, 3);
+            p.drawPolyline(QPolygon({{11, 31}, {7, 31}, {7, 7}, {31, 7}, {31, 11}}));
+            break;
+        case Glyph::Play:
+            p.setBrush(color);
+            p.drawPolygon(QPolygon({{15, 10}, {37, 24}, {15, 38}}));
+            break;
+        case Glyph::Sound:
+        case Glyph::Muted:
+            p.drawPolygon(QPolygon({{6, 19}, {13, 19}, {23, 10}, {23, 38}, {13, 29}, {6, 29}}));
+            if (glyph == Glyph::Muted) {
+                p.drawLine(31, 19, 41, 29);
+                p.drawLine(41, 19, 31, 29);
+            } else {
+                p.drawArc(20, 16, 14, 16, -60 * 16, 120 * 16);
+                p.drawArc(16, 9, 26, 30, -60 * 16, 120 * 16);
+            }
+            break;
         }
     });
 }

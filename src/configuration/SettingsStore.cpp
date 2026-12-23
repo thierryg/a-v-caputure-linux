@@ -106,6 +106,11 @@ Settings JsonSettingsStore::fromJson(const QJsonObject& root) {
         keys["capture-default"] == keys["capture-menu"]) {
         keys["capture-default"].clear();
     }
+    // Version 1 saved every default, and copying was off by default. The value there says
+    // nothing about a choice of the user, so the new default applies once.
+    if (root.value(QStringLiteral("schemaVersion")).toInt(1) < 2) {
+        settings.image.copyToClipboard = true;
+    }
     for (const auto& note : settings.sanitize()) {
         logWarning("configuration", "corrected an invalid setting", {{"detail", note}});
     }

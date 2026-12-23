@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "encoding/image/ImageEncoder.h"
+#include "gui/FileActions.h"
 #include "gui/Forms.h"
 #include "gui/Icons.h"
 #include "gui/Pages.h"
@@ -19,7 +20,9 @@ namespace lcs::gui {
 ImagePage::ImagePage(AppController& controller, QWidget* parent)
     : QWidget(parent), controller_(controller), draft_(controller.settings()),
       target_(new TargetSelector(controller, CaptureMode::Image, this)), preview_(new QLabel(this)),
-      path_(new QLabel(this)) {
+      path_(new QLabel(this)),
+      copy_(new QPushButton(icon(Glyph::Copy), tr("Copy the image"), this)),
+      actions_(new FileActions(this)) {
     auto* layout = new QVBoxLayout(this);
     auto* targetBox = new QGroupBox(tr("What to capture"), this);
     (new QVBoxLayout(targetBox))->addWidget(target_);
@@ -64,7 +67,15 @@ ImagePage::ImagePage(AppController& controller, QWidget* parent)
     layout->addWidget(preview_, 1);
     path_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     path_->setWordWrap(true);
+    copy_->setObjectName(QStringLiteral("copyButton"));
+    copy_->setEnabled(false);
     layout->addWidget(path_);
+    auto* result = new QHBoxLayout;
+    result->addWidget(copy_);
+    result->addWidget(actions_);
+    result->addStretch(1);
+    layout->addLayout(result);
+    connect(copy_, &QPushButton::clicked, this, [this] { controller_.copyToClipboard(image_); });
 
     connect(capture, &QPushButton::clicked, this, [this] { this->capture(false); });
     connect(captureAs, &QPushButton::clicked, this, [this] { this->capture(true); });
@@ -112,6 +123,9 @@ void ImagePage::capture(bool chooseFile) {
 void ImagePage::showPreview(const QString& path, const QImage& image) {
     preview_->setPixmap(QPixmap::fromImage(image.scaled(
         preview_->size() - QSize(8, 8), Qt::KeepAspectRatio, Qt::SmoothTransformation)));
+    image_ = image;
+    copy_->setEnabled(true);
+    actions_->setFile(path);
     path_->setText(tr("Saved to %1").arg(path));
 }
 

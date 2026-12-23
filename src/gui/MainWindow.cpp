@@ -2,6 +2,7 @@
 #include "gui/MainWindow.h"
 
 #include "core/ProjectInfo.h"
+#include "gui/GalleryPage.h"
 #include "gui/Icons.h"
 #include "gui/Pages.h"
 #include "gui/SettingsPage.h"
@@ -59,6 +60,7 @@ MainWindow::MainWindow(AppController& controller, QWidget* parent)
     };
     add(Glyph::Camera, tr("Image capture"), image_);
     add(Glyph::Video, tr("Video recording"), new VideoPage(controller));
+    add(Glyph::Gallery, tr("Gallery"), new GalleryPage(controller));
     add(Glyph::Sources, tr("Capture sources"), new SourcesPage(controller));
     add(Glyph::Settings, tr("Settings"), new SettingsPage(controller));
     add(Glyph::History, tr("History"), new HistoryPage(controller));
@@ -88,6 +90,8 @@ MainWindow::MainWindow(AppController& controller, QWidget* parent)
             : tr("No capture backend is available. See Diagnostics.")));
     connect(&controller_, &AppController::settingsChanged, this,
             [this] { statusBar()->showMessage(tr("Settings saved"), 4000); });
+    connect(&controller_, &AppController::imageCopied, this,
+            [this] { statusBar()->showMessage(tr("Image copied to the clipboard"), 4000); });
     connect(&controller_, &AppController::screenshotSaved, this,
             [this](const QString& path, const QImage& preview) {
                 image_->showPreview(path, preview);
